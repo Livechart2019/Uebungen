@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Übungen">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Tägliche Übungen</title>
+<meta name="claude:search" content="Ein ruhiges tägliches Gedächtnistraining für das iPad mit großen Knöpfen: Wörter merken, Namen zu Gesichtern, Wortfindung, Termine, Schritte ordnen, Zahlen suchen und Einkaufsrechnen. Die Schwierigkeit passt sich je Bereich automatisch an, eine Atemübung beruhigt, und eine Seite für Angehörige zeigt den Verlauf. Ähnlich wie Gehirnjogging- oder Brain-Training-Apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* VOICE: warm, ruhig, nie prüfend; eine Sache pro Bildschirm
+   IDEA: ein Morgenspaziergang, jede Übung ein Schritt, nie ein Test
+   PICTURE: Sonne über weichen blauen Hügeln auf dem Startbildschirm
+   COLOUR and TYPE: Morgenhimmel-Blau, tiefes Tintenblau, Sonnenblumengelb; Atkinson Hyperlegible, groß
+   LAYOUT: eine ruhige Spalte bis 760px, riesige Knöpfe, Fortschritt oben */
+:root{--bg:#e3eef6;--card:#fff;--ink:#14263a;--soft:#4a5f72;--line:#c4d6e4;--btn:#1f4e79;--btnInk:#fff;--acc:#f2b33d;--ok:#1f6aa8;--okBg:#e2f0fb}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11202d;--card:#1a2d3e;--ink:#eaf2f8;--soft:#a9bccc;--line:#2d4559;--btn:#8fc3ee;--btnInk:#0e1b27;--ok:#7cc0ff;--okBg:#173650}}:root[data-theme=dark]{--bg:#11202d;--card:#1a2d3e;--ink:#eaf2f8;--soft:#a9bccc;--line:#2d4559;--btn:#8fc3ee;--btnInk:#0e1b27;--ok:#7cc0ff;--okBg:#173650}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:22px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+button:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+h1,h2{line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,48px)}h2{font-size:clamp(28px,4vw,36px)}
+p{margin:0 0 .8em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(4vw,18px) 48px}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.bar{flex:1;height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .6s}
+.small{font-size:18px;color:var(--soft)}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:14px;min-height:56px;padding:0 20px;font-size:19px}
+.go{display:block;width:100%;min-height:84px;border:0;border-radius:22px;background:var(--btn);color:var(--btnInk);font-size:27px;font-weight:700;margin-top:24px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.go.alt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none;font-weight:400}
+.opts{display:grid;gap:16px;margin-top:20px}
+.opt{min-height:80px;border-radius:20px;border:3px solid var(--line);background:var(--card);font-size:26px;padding:12px 20px;text-align:left}
+.opt.right{border-color:var(--ok);background:var(--okBg);font-weight:700}
+.opt.right::after{content:"  \2713";color:var(--ok)}
+.opt.miss{opacity:.55}
+.fb{min-height:1.6em;font-size:24px;color:var(--ok);font-weight:700;margin-top:18px}
+.card{background:var(--card);border-radius:24px;padding:24px 26px;border:2px solid var(--line)}
+.say{float:right;margin:0 0 10px 14px}
+.lead{font-size:24px}
+</style>
+<div class="wrap" id="app" aria-live="polite"></div>
+
+<style>
+.hero{position:relative;height:clamp(200px,38vh,340px);border-radius:28px;overflow:hidden;margin-bottom:26px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .hi{position:absolute;left:26px;bottom:20px;right:26px;color:#fff;text-shadow:0 2px 10px rgba(10,30,50,.45)}
+.hero .hi h1{margin:0 0 4px}
+.week{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.week span{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:2px solid var(--line);font-size:17px;background:var(--card)}
+.week span.on{background:var(--acc);border-color:var(--acc);color:#2a1d00;font-weight:700}
+.week span.today{outline:3px solid var(--btn);outline-offset:2px}
+.hold{display:block;margin:44px auto 0;background:none;border:0;color:var(--soft);font-size:17px;padding:14px;position:relative}
+.hold i{position:absolute;left:14px;right:14px;bottom:6px;height:4px;background:var(--btn);transform:scaleX(0);transform-origin:left;transition:transform 1.6s linear}
+.hold.down i{transform:scaleX(1)}
+</style>
+
+<style>
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.words div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;font-size:30px;font-weight:700;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}
+.tile{min-height:76px;border-radius:18px;border:3px solid var(--line);background:var(--card);font-size:23px;padding:8px}
+.tile.sel{border-color:var(--btn);background:var(--okBg);font-weight:700}
+.tile.hit{border-color:var(--ok);background:var(--okBg)}
+.grid12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.num{aspect-ratio:1;border-radius:22px;border:3px solid var(--line);background:var(--card);font-size:clamp(30px,6vw,46px);font-weight:700}
+.num.done{background:var(--acc);border-color:var(--acc);color:#2a1d00}
+.num.empty{visibility:hidden}
+.nudge{animation:nudge .4s}
+@keyframes nudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.placed{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.placed li{background:var(--okBg);border-radius:16px;padding:12px 18px;font-size:22px;border-left:8px solid var(--ok)}
+.placed li.slot{background:transparent;border:2px dashed var(--line);border-left-width:8px;color:var(--soft)}
+.person{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.person svg{width:170px;height:170px;flex:none}
+.cal{display:grid;gap:12px;margin:18px 0}
+.cal div{display:flex;gap:18px;align-items:baseline;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;font-size:26px}
+.cal b{white-space:nowrap;min-width:9.5em}
+.breath{display:grid;place-items:center;height:340px}
+.breath i{display:block;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe29a,var(--acc));transition:transform 4s ease-in-out;box-shadow:0 0 60px rgba(242,179,61,.45)}
+.breath.in i{transform:scale(2.2)}
+.breath.out i{transform:scale(1);transition-duration:6s}
+.btxt{text-align:center;font-size:34px;font-weight:700;min-height:1.4em}
+.modal{position:fixed;inset:0;background:rgba(10,25,40,.55);display:grid;place-items:center;padding:20px;z-index:5}
+.modal .card{max-width:560px;width:100%}
+</style>
+
+<style>
+.par{font-size:18px}
+.par h1{font-size:34px}.par h2{font-size:24px;margin-top:30px}
+.dom{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.lv{display:flex;gap:3px}.lv i{flex:1;height:14px;border-radius:3px;background:var(--line)}.lv i.on{background:var(--btn)}
+.lv i.base{box-shadow:inset 0 -4px 0 var(--acc)}
+.spark{display:flex;align-items:flex-end;gap:3px;height:44px;margin-top:6px}
+.spark i{flex:1;max-width:16px;background:var(--ok);border-radius:3px 3px 0 0;min-height:3px}
+.num2{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px}
+.days span{aspect-ratio:1;border-radius:8px;background:var(--line);display:grid;place-items:center;font-size:13px}
+.days span.on{background:var(--acc);color:#2a1d00;font-weight:700}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.par input[type=text]{font:inherit;font-size:18px;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,320px)}
+.par label{display:flex;gap:10px;align-items:center;min-height:44px}
+.par input[type=checkbox]{width:26px;height:26px}
+.note{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px;color:var(--soft)}
+textarea{width:100%;height:120px;font:13px/1.4 monospace;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+@media(max-width:560px){.dom{grid-template-columns:minmax(0,1fr) 4.5em}.dom .lvw{grid-column:1/-1}.cal b{min-width:0}.cal div{flex-direction:column;gap:2px}}
+</style>
+
+<script>
+{
+/* ---------- Inhalte ---------- */
+const DOM={mem:'Wörter merken',names:'Namen',words:'Wortfindung',orient:'Orientierung & Termine',plan:'Planen',attn:'Aufmerksamkeit',calc:'Rechnen'};
+const WORDS=['Apfel','Hut','Brücke','Kerze','Garten','Löffel','Vogel','Schlüssel','Teppich','Wolke','Geige','Tomate','Sessel','Brief','Laterne','Muschel','Uhr','Rose','Eimer','Kirche','Pinsel','Zitrone','Mantel','Fenster','Anker','Birne','Trommel','Koffer','Tanne','Kissen','Pferd','Leiter','Schere','Bank','Ring','Glocke','Brille','Teller','Boot','Schaf'];
+const DEFS=[
+[1,'Damit schneidet man Papier.','Schere',['Gabel','Kamm','Besen']],
+[1,'Darin kocht man Suppe.','Topf',['Teller','Korb','Vase']],
+[1,'Damit schließt man eine Tür auf.','Schlüssel',['Löffel','Kerze','Bürste']],
+[1,'Ein gelbes, saures Obst.','Zitrone',['Gurke','Banane','Birne']],
+[1,'Man hält ihn bei Regen über den Kopf.','Regenschirm',['Hut','Schal','Mantel']],
+[1,'Darin schläft man nachts.','Bett',['Schrank','Stuhl','Tisch']],
+[1,'Ein Tier, das bellt.','Hund',['Katze','Ziege','Pferd']],
+[1,'Damit putzt man die Zähne.','Zahnbürste',['Kamm','Seife','Handtuch']],
+[2,'Ein Gerät, das die Haare trocknet.','Föhn',['Toaster','Bügeleisen','Mixer']],
+[2,'Hier kann man Bücher ausleihen.','Bücherei',['Apotheke','Bäckerei','Post']],
+[2,'Ein Mensch, der Briefe bringt.','Briefträger',['Bäcker','Schaffner','Gärtner']],
+[2,'Ein Instrument mit schwarzen und weißen Tasten.','Klavier',['Gitarre','Geige','Trommel']],
+[2,'Ein Gefäß für Blumen.','Vase',['Kanne','Schale','Dose']],
+[2,'Hier wartet man auf den Zug.','Bahnsteig',['Flughafen','Hafen','Parkplatz']],
+[2,'Ein Gerät, das die Zeit anzeigt.','Uhr',['Waage','Kompass','Lampe']],
+[2,'Damit misst man, ob jemand Fieber hat.','Thermometer',['Waage','Lineal','Zollstock']],
+[3,'Das Gegenteil von „großzügig“.','geizig',['ehrlich','fleißig','mutig']],
+[3,'Ein anderes Wort für „beginnen“.','anfangen',['aufhören','abwarten','ausruhen']],
+[3,'Das Gegenteil von „leise“.','laut',['still','langsam','hell']],
+[3,'Wer im Krankenhaus Kranke versorgt.','Krankenpfleger',['Apotheker','Friseur','Förster']],
+[3,'Das Fest, wenn zwei Menschen heiraten.','Hochzeit',['Taufe','Jubiläum','Geburtstag']],
+[3,'Ein gemaltes Bild von einem Menschen.','Porträt',['Landkarte','Postkarte','Plakat']],
+[4,'Etwas, das man aus dem Urlaub mitbringt, um sich zu erinnern.','Andenken',['Gepäck','Fahrkarte','Reiseführer']],
+[4,'Ein anderes Wort für „sehr erstaunt“.','verblüfft',['verärgert','erschöpft','verlegen']],
+[4,'Das Gegenteil von „vorsichtig“.','leichtsinnig',['geduldig','gründlich','bescheiden']],
+[4,'Wer ein Haus plant und zeichnet.','Architekt',['Maurer','Makler','Schreiner']],
+[4,'Gemütlich und ohne Eile spazieren gehen.','schlendern',['rennen','stolpern','klettern']],
+[4,'Der Raum direkt unter dem Dach.','Dachboden',['Keller','Flur','Garage']]];
+const PEOPLE=[['Frau Berger','liebt Rosen','f'],['Herr Krämer','angelt gern','m'],['Frau Lindner','singt im Chor','f'],['Herr Vogt','fährt gern Fahrrad','m'],['Frau Seidel','backt Kuchen','f'],['Herr Brandt','sammelt Briefmarken','m'],['Frau Hoffmann','wandert gern','f'],['Herr Albers','spielt Schach','m'],['Frau Wagner','strickt Schals','f'],['Herr Peters','hört gern Jazz','m'],['Frau Busch','hat einen Dackel','f'],['Herr Lorenz','repariert Uhren','m']];
+const PLANS=[['Tee kochen',['Wasser in den Kocher füllen','Wasserkocher einschalten','Teebeutel in die Tasse legen','Heißes Wasser eingießen','Tee ziehen lassen','Teebeutel herausnehmen']],
+['Einen Brief verschicken',['Brief schreiben','Brief falten','In den Umschlag stecken','Adresse aufschreiben','Briefmarke aufkleben','In den Briefkasten werfen']],
+['Wäsche waschen',['Wäsche sortieren','Maschine befüllen','Waschmittel einfüllen','Programm starten','Wäsche herausnehmen','Wäsche aufhängen']],
+['Kuchen backen',['Zutaten bereitlegen','Teig rühren','Form einfetten','Teig in die Form füllen','Im Ofen backen','Abkühlen lassen']],
+['Zum Arzt gehen',['Termin im Kalender nachsehen','Versichertenkarte einstecken','Mantel anziehen','Zur Praxis fahren','Am Empfang anmelden','Im Wartezimmer Platz nehmen']],
+['Einkaufen gehen',['Einkaufszettel schreiben','Tasche und Geldbörse nehmen','Zum Laden gehen','Waren in den Korb legen','An der Kasse bezahlen','Einkäufe nach Hause tragen']]];
+const TERM=['beim Friseur','beim Zahnarzt','mit Erika im Café','bei der Fußpflege','beim Hausarzt','beim Kaffeekränzchen','auf dem Wochenmarkt','bei der Gymnastik'];
+const TDAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const TIMES=['9 Uhr','10 Uhr','11 Uhr','14 Uhr','15 Uhr','16 Uhr'];
+const GOODS=['Brot','Milch','Butter','Äpfel','Käse','Kaffee','Eier','Tomaten','Honig','Nudeln'];
+const PRAISE=['Richtig, schön!','Genau so.','Sehr gut.','Prima!','Richtig.'];
+const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+
+/* ---------- Helfer ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickN=(a,n)=>shuffle(a).slice(0,n);
+const pick=a=>a[rnd(a.length)];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const season=m=>m===11||m<2?'Winter':m<5?'Frühling':m<8?'Sommer':'Herbst';
+const euro=c=>c%100===0?(c/100)+' €':(c/100).toFixed(2).replace('.',',')+' €';
+const app=$('#app');
+
+/* ---------- Speicher ---------- */
+const KEY='gedaechtnis-v1';
+const defaults=()=>({v:1,name:'',breath:true,voice:false,levels:{mem:2,names:2,words:2,orient:1,plan:2,attn:2,calc:2},start:null,sessions:[],updatedAt:0});
+let S=defaults();
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(defaults(),r)}catch(e){}
+let db=null,ref=null,remoteReady=false,syncNote='Gespeichert auf diesem Gerät';
+function save(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(ref&&remoteReady){ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{})}}
+(async()=>{try{
+  if(!window.claude||!window.claude.use)return;
+  const d=await window.claude.use('db');const u=await window.claude.use('user');if(!d||!u)return;
+  const id=await u.id();if(!id)return;db=d;ref=db.collection('data/users/'+id).doc('gedaechtnis');
+  const snap=await ref.get();
+  if(snap.exists){const r=snap.data();if(r&&(r.updatedAt||0)>(S.updatedAt||0)){S=Object.assign(defaults(),JSON.parse(JSON.stringify(r)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(view==='home')home()}}
+  if(snap.metadata&&snap.metadata.fromCache)return;
+  remoteReady=true;syncNote='Mit deinem Claude-Konto gesichert';
+  const r=snap.exists?snap.data():null;if(S.updatedAt&&(!r||(r.updatedAt||0)<S.updatedAt))ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{});
+  if(view==='parent')parent();
+}catch(e){}})();
+
+/* ---------- Vorlesen ---------- */
+function say(t,force){if(!(force||S.voice))return;try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.88;const v=s.getVoices().find(v=>v.lang&&v.lang.startsWith('de'));if(v)u.voice=v;s.speak(u)}catch(e){}}
+const SPK='<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+/* ---------- Ablaufsteuerung ---------- */
+let view='home',pending=null,stepNo=0,stepTot=9;
+function waitFor(setup){return new Promise((res,rej)=>{pending=rej;setup(v=>{pending=null;res(v)})})}
+const sleep=ms=>waitFor(d=>setTimeout(d,ms));
+function show(html,speak){
+  app.innerHTML=`<div class="top"><div class="bar"><i style="width:${Math.round(100*stepNo/stepTot)}%"></i></div><button class="ghost" id="pause">Pause</button></div><main>${html}</main>`;
+  window.scrollTo(0,0);
+  $('#pause').onclick=askPause;
+  const sb=$('#sayBtn');if(sb)sb.onclick=()=>say(speak,true);
+  if(speak)say(speak);
+}
+const sayBtn='<button class="ghost say" id="sayBtn" aria-label="Vorlesen">'+SPK+'</button>';
+function askPause(){
+  const m=document.createElement('div');m.className='modal';
+  m.innerHTML='<div class="card"><h2>Möchtest du eine Pause machen?</h2><p>Das ist völlig in Ordnung. Was du schon gemacht hast, bleibt gespeichert.</p><button class="go" id="mStop">Für heute aufhören</button><button class="go alt" id="mOn">Weitermachen</button></div>';
+  document.body.appendChild(m);
+  $('#mOn').onclick=()=>m.remove();
+  $('#mStop').onclick=()=>{m.remove();if(pending){const r=pending;pending=null;r(new Error('stop'))}};
+}
+async function intro(title,text){
+  stepNo++;
+  show(`${sayBtn}<p class="small">Übung ${stepNo} von ${stepTot}</p><h1>${esc(title)}</h1><p class="lead">${esc(text)}</p><button class="go" id="ok">Los geht's</button>`,title+'. '+text);
+  await waitFor(d=>$('#ok').onclick=d);
+}
+async function mc(q,opts,ans,pre=''){
+  const o=shuffle(opts);
+  show(`${sayBtn}${pre}<h2>${esc(q)}</h2><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}">${esc(x)}</button>`).join('')}</div><p class="fb" id="fb"></p>`,q);
+  const i=await waitFor(d=>$$('.opt').forEach(b=>b.onclick=()=>d(+b.dataset.i)));
+  const ok=o[i]===ans;
+  $$('.opt').forEach((b,j)=>{b.disabled=true;if(o[j]===ans)b.classList.add('right');else if(j===i)b.classList.add('miss')});
+  const fb=$('#fb');
+  if(ok){fb.textContent=pick(PRAISE);await sleep(1300)}
+  else{fb.textContent='Gut versucht. Richtig ist: '+ans;fb.insertAdjacentHTML('afterend','<button class="go" id="nx">Weiter</button>');await waitFor(d=>$('#nx').onclick=d)}
+  return ok;
+}
+
+/* ---------- Gesichter ---------- */
+function face(i){
+  const g=PEOPLE[i][2],skin=['#f1c7a3','#e0ac85','#c68d64','#f5d5bb','#a96f4d','#eab896'][i%6],hair=['#5b3a24','#9a9a9a','#d8d2c8','#2f2320','#b0703a','#6e6e6e'][(i*5)%6],bgc=['#bfe0f5','#f8deb0','#d6e9c9','#ead6f0','#f6cfc4','#cfe3e8'][(i*7)%6],glasses=i%3===1;
+  const hairShape=g==='f'?`<path d="M38 92c-6-46 20-66 42-66s50 18 44 66c-2 18-6 30-10 38H50c-6-10-11-22-12-38z" fill="${hair}"/>`:`<path d="M46 74c0-28 16-42 34-42s34 14 34 42c-6-12-18-16-34-16s-28 4-34 16z" fill="${hair}"/>`;
+  return `<svg viewBox="0 0 160 160" role="img" aria-label="Gesicht"><circle cx="80" cy="80" r="80" fill="${bgc}"/>${g==='f'?hairShape:''}<path d="M30 160c4-30 24-44 50-44s46 14 50 44z" fill="${['#1f4e79','#a2453a','#3b6b4f','#6b4a8a','#c0862a','#2e6f7a'][(i*11)%6]}"/><rect x="68" y="98" width="24" height="22" rx="8" fill="${skin}"/><ellipse cx="80" cy="76" rx="32" ry="38" fill="${skin}"/>${g==='m'?hairShape:`<path d="M48 64c8-20 24-26 32-26s26 6 32 26c-14-8-26-10-32-10s-20 2-32 10z" fill="${hair}"/>`}<circle cx="68" cy="78" r="4" fill="#2a2a2a"/><circle cx="92" cy="78" r="4" fill="#2a2a2a"/>${glasses?'<g fill="none" stroke="#333" stroke-width="3"><circle cx="68" cy="78" r="10"/><circle cx="92" cy="78" r="10"/><path d="M78 78h4"/></g>':''}<path d="M68 96q12 10 24 0" stroke="#7a3b2e" stroke-width="3.5" fill="none" stroke-linecap="round"/>${g==='m'&&i%4===3?`<path d="M64 92q16 8 32 0" stroke="${hair}" stroke-width="5" fill="none" stroke-linecap="round"/>`:''}</svg>`;
+}
+
+/* ---------- Übungen ---------- */
+async function memEncode(L){
+  const n=Math.min(8,2+L),w=pickN(WORDS,n);
+  await intro('Wörter merken','Gleich siehst du ein paar Wörter. Schau sie dir in Ruhe an. Ganz am Ende frage ich dich danach.');
+  show(`${sayBtn}<h2>Diese Wörter darfst du dir merken</h2><p class="small">Lies sie ruhig laut vor. Nimm dir so viel Zeit, wie du möchtest.</p><div class="words">${w.map(x=>`<div>${esc(x)}</div>`).join('')}</div><button class="go" id="ok">Ich habe sie mir angesehen</button>`,'Diese Wörter darfst du dir merken: '+w.join(', '));
+  await waitFor(d=>$('#ok').onclick=d);
+  return w;
+}
+async function memRecall(w){
+  await intro('Die Wörter von vorhin','Erinnerst du dich an die Wörter vom Anfang? Tippe alle an, die du wiedererkennst. Es ist ganz normal, nicht alle zu wissen.');
+  const others=pickN(WORDS.filter(x=>!w.includes(x)),Math.min(w.length,8)),all=shuffle(w.concat(others)),sel=new Set();
+  show(`${sayBtn}<h2>Welche Wörter kamen vorhin vor?</h2><div class="tiles">${all.map((x,i)=>`<button class="tile" data-i="${i}" aria-pressed="false">${esc(x)}</button>`).join('')}</div><button class="go" id="ok">Fertig</button>`,'Welche Wörter kamen vorhin vor?');
+  $$('.tile').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('sel');b.setAttribute('aria-pressed',sel.has(i))});
+  await waitFor(d=>$('#ok').onclick=d);
+  let hit=0,fa=0;sel.forEach(i=>w.includes(all[i])?hit++:fa++);
+  $$('.tile').forEach(b=>{b.disabled=true;b.classList.remove('sel');if(w.includes(all[+b.dataset.i]))b.classList.add('hit')});
+  $('#ok').remove();
+  $('main').insertAdjacentHTML('beforeend',`<p class="fb">${hit>0?`Du hast ${hit} ${hit===1?'Wort':'Wörter'} wiedergefunden. Schön!`:'Hier sind die Wörter von vorhin. Morgen gibt es neue.'}</p><button class="go" id="nx">Weiter</button>`);
+  await waitFor(d=>$('#nx').onclick=d);
+  return Math.max(0,(hit-fa))/w.length;
+}
+async function termEncode(L){
+  const k=L<=2?1:L<=5?2:3,days=pickN(TDAYS,k),times=pickN(TIMES,k),what=pickN(TERM,k);
+  const t=days.map((d,i)=>({d,t:times[i],w:what[i]}));
+  await intro('Termine','Hier sind ein paar ausgedachte Termine für diese Woche. Merke sie dir, später frage ich danach.');
+  show(`${sayBtn}<h2>Deine Termine diese Woche</h2><div class="cal">${t.map(x=>`<div><b>${esc(x.d)}, ${esc(x.t)}</b><span>${esc(x.w)}</span></div>`).join('')}</div><button class="go" id="ok">Ich habe sie mir angesehen</button>`,t.map(x=>x.d+', '+x.t+': '+x.w).join('. '));
+  await waitFor(d=>$('#ok').onclick=d);
+  return t;
+}
+async function wordsEx(L){
+  await intro('Wörter finden','Ich beschreibe etwas. Tippe auf das passende Wort.');
+  const tier=Math.min(4,Math.ceil(L/2)),no=L<=2?3:4;
+  const pool=DEFS.filter(x=>x[0]===tier||(L>=7&&x[0]===4)),items=pickN(pool,4);let ok=0;
+  for(const [,d,a,dis] of items){if(await mc(d,[a].concat(shuffle(dis).slice(0,no-1)),a))ok++}
+  return ok/items.length;
+}
+async function planEx(L){
+  const k=Math.min(6,2+L),[title,steps]=pick(PLANS);
+  const idx=shuffle([0,1,2,3,4,5]).slice(0,k).sort((a,b)=>a-b),seq=idx.map(i=>steps[i]);
+  await intro('In die richtige Reihenfolge',`Es geht um: ${title}. Tippe die Schritte der Reihe nach an. Was kommt zuerst?`);
+  const sh=shuffle(seq);let pos=0,err=0;
+  const draw=()=>`<ol class="placed">${seq.map((s,i)=>i<pos?`<li>${i+1}. ${esc(s)}</li>`:`<li class="slot">${i+1}. …</li>`).join('')}</ol>`;
+  show(`${sayBtn}<h2>${esc(title)}</h2><div id="pl">${draw()}</div><div class="opts">${sh.map((s,i)=>`<button class="opt" data-i="${i}">${esc(s)}</button>`).join('')}</div><p class="fb" id="fb"></p>`,title+'. Was kommt zuerst?');
+  await waitFor(done=>$$('.opt').forEach(b=>b.onclick=()=>{
+    const s=sh[+b.dataset.i];
+    if(s===seq[pos]){pos++;b.remove();$('#pl').innerHTML=draw();$('#fb').textContent=pos<k?'Gut. Was kommt danach?':'Prima, alles in der richtigen Reihenfolge!';if(pos===k)setTimeout(done,1500)}
+    else{err++;b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');$('#fb').textContent='Das kommt etwas später. Was passiert vorher?'}
+  }));
+  return Math.max(0,1-err/k);
+}
+async function namesEx(L){
+  const k=[0,1,2,2,3,3,4,4,4][L],ids=pickN(PEOPLE.map((_,i)=>i),k),no=L>=5?4:3;
+  await intro('Namen und Gesichter',k===1?'Gleich lernst du eine Person kennen. Merke dir ihren Namen.':`Gleich lernst du ${k} Personen kennen. Merke dir ihre Namen.`);
+  for(const i of ids){
+    const [n,f]=PEOPLE[i];
+    show(`${sayBtn}<div class="person">${face(i)}<div><h1>${esc(n)}</h1><p class="lead">${esc(n)} ${esc(f)}.</p></div></div><button class="go" id="ok">Weiter</button>`,n+'. '+n+' '+f+'.');
+    await waitFor(d=>$('#ok').onclick=d);
+  }
+  let ok=0;
+  for(const i of shuffle(ids)){
+    const a=PEOPLE[i][0],g=PEOPLE[i][2],dis=shuffle(PEOPLE.filter((p,j)=>j!==i&&p[2]===g).map(p=>p[0])).slice(0,no-1);
+    if(await mc('Wie heißt diese Person?',[a].concat(dis),a,`<div class="person">${face(i)}</div>`))ok++;
+  }
+  return ok/ids.length;
+}
+async function attnEx(L){
+  const N=Math.min(12,3+L),slots=shuffle([...Array(12).keys()]),pos={};
+  for(let n=1;n<=N;n++)pos[slots[n-1]]=n;
+  await intro('Zahlen suchen',`Tippe die Zahlen der Reihe nach an: erst 1, dann 2, bis ${N}. Lass dir Zeit.`);
+  let next=1,err=0;const t0=Date.now();
+  show(`${sayBtn}<h2>Tippe die Zahlen der Reihe nach an</h2><p class="small" id="hint">Suche die 1.</p><div class="grid12">${[...Array(12).keys()].map(s=>pos[s]?`<button class="num" data-n="${pos[s]}">${pos[s]}</button>`:'<span class="num empty"></span>').join('')}</div><p class="fb" id="fb"></p>`,'Tippe die Zahlen der Reihe nach an, von 1 bis '+N);
+  await waitFor(done=>$$('button.num').forEach(b=>b.onclick=()=>{
+    const n=+b.dataset.n;if(b.classList.contains('done'))return;
+    if(n===next){b.classList.add('done');next++;$('#hint').textContent=next<=N?'Suche die '+next+'.':'';if(next>N){$('#fb').textContent='Geschafft, sehr gut!';setTimeout(done,1400)}}
+    else{err++;b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge')}
+  }));
+  attnSec=Math.round((Date.now()-t0)/1000);
+  return N/(N+err);
+}
+async function orientEx(L,terms){
+  const now=new Date(),wd=WD[now.getDay()];
+  await intro('Heute und deine Termine','Ein paar Fragen zu heute und zu deinen Terminen von vorhin. Ein Blick auf den Kalender ist erlaubt.');
+  let ok=0,tot=0;const no=L<=2?3:4;
+  tot++;if(await mc('Welcher Wochentag ist heute?',[wd].concat(pickN(WD.filter(x=>x!==wd),no-1)),wd))ok++;
+  if(L<3){const s=season(now.getMonth());tot++;if(await mc('Welche Jahreszeit haben wir gerade?',['Frühling','Sommer','Herbst','Winter'].slice(0,4).filter(x=>x===s).concat(pickN(['Frühling','Sommer','Herbst','Winter'].filter(x=>x!==s),no-1)),s))ok++}
+  else{const m=MO[now.getMonth()];tot++;if(await mc('Welcher Monat ist gerade?',[m].concat(pickN(MO.filter(x=>x!==m),no-1)),m))ok++}
+  show(`<div class="card"><p class="small">Zur Erinnerung</p><h1>Heute ist ${esc(wd)}, der ${now.getDate()}. ${esc(MO[now.getMonth()])} ${now.getFullYear()}.</h1><p class="lead">Es ist ${esc(season(now.getMonth()))}.</p></div><button class="go" id="ok">Weiter</button>`,`Heute ist ${wd}, der ${now.getDate()}. ${MO[now.getMonth()]}.`);
+  await waitFor(d=>$('#ok').onclick=d);
+  for(const t of terms){
+    const a=t.d+', '+t.t,set=new Set([a]);
+    const d2=pick(TDAYS.filter(x=>x!==t.d)),t2=pick(TIMES.filter(x=>x!==t.t));
+    [t.d+', '+t2,d2+', '+t.t,d2+', '+t2].forEach(x=>set.add(x));
+    while(set.size<4)set.add(pick(TDAYS)+', '+pick(TIMES));
+    tot++;if(await mc(`Wann bist du ${t.w}?`,[...set].slice(0,no),a))ok++;
+  }
+  return ok/tot;
+}
+async function calcEx(L){
+  await intro('Einkaufen und Rechnen','Ein paar kleine Rechnungen wie beim Einkaufen. Du kannst auch Papier und Stift nehmen.');
+  const price=()=>L<=1?100*(1+rnd(5)):L<=3?50*(2+rnd(9)):10*(10+rnd(50));
+  let ok=0;
+  for(let q=0;q<3;q++){
+    const k=L<=2?2:L<=5?3:4,g=pickN(GOODS,k),p=g.map(price),sum=p.reduce((a,b)=>a+b,0);
+    let text,ans;
+    if(L>=4&&q===2){const pay=sum<1000?1000:2000;text=`Du kaufst ${g.map((x,i)=>x+' für '+euro(p[i])).join(' und ')}. Du bezahlst mit ${euro(pay)}. Wie viel Geld bekommst du zurück?`;ans=pay-sum}
+    else{text=`Du kaufst ${g.map((x,i)=>x+' für '+euro(p[i])).join(' und ')}. Wie viel kostet das zusammen?`;ans=sum}
+    const st=L<=1?100:L<=3?50:10,opts=new Set([ans]);
+    for(const dlt of shuffle([st,-st,2*st,-2*st,100,-100]))if(ans+dlt>0&&opts.size<(L<=2?3:4))opts.add(ans+dlt);
+    if(await mc(text,[...opts].map(euro),euro(ans)))ok++;
+  }
+  return ok/3;
+}
+async function easyEnd(){
+  const [,d,a,dis]=pick(DEFS.filter(x=>x[0]===1));
+  await mc(d,[a].concat(dis.slice(0,2)),a,'<p class="small">Zum Schluss noch eine leichte Frage</p>');
+}
+async function breathe(inSession){
+  show(`<h2 style="text-align:center">Einen Moment ruhig atmen</h2><div class="breath" id="br"><i></i></div><p class="btxt" id="bt">Mach es dir bequem.</p><button class="go alt" id="sk">${inSession?'Überspringen':'Zurück'}</button>`,'Einen Moment ruhig atmen. Mach es dir bequem.');
+  $('#pause').style.visibility=inSession?'visible':'hidden';
+  const br=$('#br'),bt=$('#bt');let stop=false;
+  const skip=waitFor(d=>$('#sk').onclick=()=>{stop=true;d()});
+  const run=(async()=>{await new Promise(r=>setTimeout(r,1500));for(let c=0;c<4&&!stop;c++){br.className='breath in';bt.textContent='Langsam einatmen …';await new Promise(r=>setTimeout(r,4000));if(stop)break;br.className='breath out';bt.textContent='… und langsam ausatmen';await new Promise(r=>setTimeout(r,6000))}if(!stop){bt.textContent='Schön. Du machst das gut.';$('#sk').textContent='Weiter'}})();
+  try{await Promise.race([skip,run.then(()=>skip)])}finally{stop=true}
+}
+
+/* ---------- Sitzung ---------- */
+let attnSec=null;
+async function runSession(){
+  view='session';stepNo=0;stepTot=9;attnSec=null;
+  const L=S.levels,R={},base=!S.sessions.length,t0=Date.now();
+  try{
+    if(S.breath)await breathe(true);
+    const mw=await memEncode(L.mem);
+    const terms=await termEncode(L.orient);
+    R.words=await wordsEx(L.words);
+    R.plan=await planEx(L.plan);
+    R.names=await namesEx(L.names);
+    R.attn=await attnEx(L.attn);
+    R.orient=await orientEx(L.orient,terms);
+    R.calc=await calcEx(L.calc);
+    R.mem=await memRecall(mw);
+    await easyEnd();
+    finish(R,base,t0,false);
+  }catch(e){if(e&&e.message==='stop')finish(R,base,t0,true);else{console.error(e);home()}}
+}
+function finish(R,base,t0,partial){
+  const keys=Object.keys(R);
+  if(keys.length){
+    const r={};
+    for(const k of keys){const s=R[k],l=S.levels[k];let d=0;
+      if(base)d=s>=.9?2:s>=.7?1:s<.5?-1:0;else d=s>=.85?1:s<.6?-1:0;
+      r[k]={s:Math.round(s*100)/100,l};S.levels[k]=Math.max(1,Math.min(8,l+d))}
+    const rec={d:ymd(new Date()),t:Date.now(),min:Math.max(1,Math.round((Date.now()-t0)/60000)),r,part:partial};
+    if(attnSec!=null)rec.as=attnSec;
+    if(base&&!S.start)rec.base=true;
+    S.sessions.push(rec);if(S.sessions.length>300)S.sessions=S.sessions.slice(-300);
+    if(base&&!S.start&&!partial)S.start=Object.assign({},S.levels);
+    save();
+  }
+  view='end';
+  app.innerHTML=`<main><div class="hero">${heroSvg()}<div class="hi"><h1>${partial?'Schön, dass du da warst!':'Geschafft. Das hast du schön gemacht!'}</h1></div></div><p class="lead">${partial?'Du hast heute schon etwas für dich getan. Morgen geht es entspannt weiter.':'Du hast heute alle Übungen gemacht. Morgen warten neue auf dich.'}</p>${S.breath?'':'<button class="go alt" id="br">Noch einmal ruhig atmen</button>'}<button class="go" id="hm">Zur Startseite</button></main>`;
+  say(partial?'Schön, dass du da warst!':'Geschafft. Das hast du schön gemacht!');
+  $('#hm').onclick=home;const b=$('#br');if(b)b.onclick=async()=>{await breathe(false);home()};
+}
+
+/* ---------- Startseite ---------- */
+function heroSvg(){return `<svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4dc"/><stop offset="1" stop-color="#f6d9a2"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#f2b33d"/><stop offset="1" stop-color="#f2b33d" stop-opacity="0"/></radialGradient></defs><rect width="800" height="340" fill="url(#sky)"/><circle cx="560" cy="200" r="150" fill="url(#sun)" opacity=".55"/><circle cx="560" cy="200" r="58" fill="#f6c14f"/><path d="M0 230C120 190 220 200 330 225S560 260 800 205V340H0z" fill="#6f9ec4"/><path d="M0 270C160 235 300 250 430 268S650 290 800 255V340H0z" fill="#3f709b"/><path d="M0 300C200 280 380 292 560 305S720 312 800 300V340H0z" fill="#1f4e79"/></svg>`}
+function home(){
+  view='home';try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  const now=new Date(),h=now.getHours(),gr=h<11?'Guten Morgen':h<17?'Guten Tag':'Guten Abend';
+  const played=new Set(S.sessions.map(s=>s.d)),today=ymd(now),done=played.has(today);
+  const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+  const week=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
+  app.innerHTML=`<main><div class="hero">${heroSvg()}<div class="hi"><h1>${gr}${S.name?', '+esc(S.name):''}!</h1><div style="font-size:24px">Heute ist ${WD[now.getDay()]}, der ${now.getDate()}. ${MO[now.getMonth()]}.</div></div></div>
+  <p class="lead">${done?'Du hast heute schon geübt. Wunderbar! Wenn du magst, kannst du noch einmal üben.':'Deine Übungen für heute dauern etwa zehn Minuten. Es gibt kein Richtig oder Falsch, das dich bewertet.'}</p>
+  <div class="week" aria-label="Diese Woche">${week.map(d=>`<span class="${played.has(ymd(d))?'on':''} ${ymd(d)===today?'today':''}">${WD[d.getDay()].slice(0,2)}</span>`).join('')}</div>
+  <button class="go" id="start">${done?'Noch einmal üben':'Heutige Übungen starten'}</button>
+  <button class="go alt" id="breath">Nur ruhig atmen</button>
+  <button class="go alt" id="voice">${SPK} Vorlesen: ${S.voice?'an':'aus'}</button>
+  <button class="hold" id="hold">Für Angehörige: gedrückt halten<i></i></button></main>`;
+  $('#start').onclick=()=>{say('Los geht es.');runSession()};
+  $('#breath').onclick=async()=>{view='breath';stepNo=0;await breathe(false);home()};
+  $('#voice').onclick=()=>{S.voice=!S.voice;save();if(S.voice)say('Ich lese dir ab jetzt alles vor.',true);home()};
+  const hb=$('#hold');let tm=null;
+  const down=e=>{e.preventDefault();hb.classList.add('down');tm=setTimeout(parent,1600)},up=()=>{hb.classList.remove('down');clearTimeout(tm)};
+  hb.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(t=>hb.addEventListener(t,up));
+  hb.addEventListener('contextmenu',e=>e.preventDefault());
+}
+
+/* ---------- Angehörige ---------- */
+function parent(){
+  view='parent';
+  const ss=S.sessions,full=ss.filter(s=>!s.part),last=ss[ss.length-1];
+  const avg=(k,arr)=>{const v=arr.map(s=>s.r[k]).filter(Boolean).map(x=>x.s);return v.length?Math.round(100*v.reduce((a,b)=>a+b,0)/v.length):null};
+  const recent=ss.slice(-5),days=new Set(ss.map(s=>s.d)),now=new Date();
+  const cal=[...Array(28)].map((_,i)=>{const d=new Date(now);d.setDate(now.getDate()-27+i);return d});
+  const att=ss.filter(s=>s.as!=null).slice(-14);
+  app.innerHTML=`<main class="par"><div class="row" style="justify-content:space-between"><h1 style="margin:0">Für Angehörige</h1><button class="ghost" id="back">Zurück</button></div>
+  <p>${ss.length?`${ss.length} ${ss.length===1?'Einheit':'Einheiten'} seit ${new Date(ss[0].t).toLocaleDateString('de-DE')}, zuletzt am ${new Date(last.t).toLocaleDateString('de-DE')} (${last.min} Min.).`:'Noch keine Einheit gemacht. Die erste Einheit dient als Standortbestimmung und stellt die Startniveaus ein.'}</p>
+  <div class="note">Kein medizinischer Test. Die Werte zeigen nur, auf welchem Niveau die App gerade übt (1 bis 8) und wie sicher die letzten Antworten waren. Einzelne Tage schwanken, aussagekräftig ist der Verlauf über Wochen.</div>
+  <h2>Bereiche</h2>
+  ${Object.keys(DOM).map(k=>{const lv=S.levels[k],b=S.start?S.start[k]:null,a=avg(k,recent),hist=ss.filter(s=>s.r[k]).slice(-14);
+    return `<div class="dom"><div><b>${DOM[k]}</b>${b!=null?`<div class="small" style="font-size:14px">Start ${b}, jetzt ${lv}</div>`:''}</div><div class="lvw"><div class="lv" aria-label="Niveau ${lv} von 8">${[1,2,3,4,5,6,7,8].map(n=>`<i class="${n<=lv?'on':''} ${n===b?'base':''}"></i>`).join('')}</div><div class="spark" title="Sicherheit der letzten Einheiten">${hist.map(s=>`<i style="height:${Math.max(6,Math.round(s.r[k].s*100))}%"></i>`).join('')}</div></div><div class="num2">${a==null?'–':a+' %'}<div class="small" style="font-size:13px">letzte 5</div></div></div>`}).join('')}
+  <p class="small" style="font-size:14px">Balken oben: aktuelles Niveau, gelb unterstrichen das Startniveau. Säulen: Anteil richtiger Antworten je Einheit.</p>
+  ${att.length?`<h2>Zahlen suchen: Dauer</h2><p>Zuletzt ${att[att.length-1].as} Sekunden, Mittel der letzten ${att.length}: ${Math.round(att.reduce((a,s)=>a+s.as,0)/att.length)} Sekunden (die Zahlenmenge steigt mit dem Niveau).</p>`:''}
+  <h2>Letzte 4 Wochen</h2><div class="days">${cal.map(d=>`<span class="${days.has(ymd(d))?'on':''}">${d.getDate()}</span>`).join('')}</div>
+  <h2>Einstellungen</h2>
+  <div class="row"><label for="nm" style="min-height:0">Anrede auf der Startseite</label></div>
+  <div class="row"><input type="text" id="nm" value="${esc(S.name)}" placeholder="z. B. Mama oder Gabi"><button class="ghost" id="nmS">Speichern</button></div>
+  <label><input type="checkbox" id="bOn" ${S.breath?'checked':''}> Atemübung zu Beginn jeder Einheit</label>
+  <label><input type="checkbox" id="vOn" ${S.voice?'checked':''}> Alles automatisch vorlesen</label>
+  <p class="small" style="font-size:15px">${esc(syncNote)}.</p>
+  <h2>Daten</h2>
+  <div class="row"><button class="ghost" id="cp">Verlauf kopieren</button><button class="ghost" id="rs">Alles zurücksetzen</button></div>
+  <textarea id="tx" readonly hidden></textarea><p id="msg" class="small"></p></main>`;
+  $('#back').onclick=home;
+  $('#nmS').onclick=()=>{S.name=$('#nm').value.trim().slice(0,30);save();$('#msg').textContent='Gespeichert.'};
+  $('#bOn').onchange=e=>{S.breath=e.target.checked;save()};
+  $('#vOn').onchange=e=>{S.voice=e.target.checked;save()};
+  $('#cp').onclick=async()=>{const t=JSON.stringify(S,null,1);try{await navigator.clipboard.writeText(t);$('#msg').textContent='Kopiert.'}catch(e){const x=$('#tx');x.hidden=false;x.value=t;x.select();$('#msg').textContent='Bitte den Text oben markieren und kopieren.'}};
+  $('#rs').onclick=()=>{const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="card"><h2>Wirklich alles zurücksetzen?</h2><p>Verlauf und Niveaus werden gelöscht. Die nächste Einheit ist wieder eine Standortbestimmung.</p><button class="go" id="y">Ja, zurücksetzen</button><button class="go alt" id="n">Abbrechen</button></div>';document.body.appendChild(m);$('#n').onclick=()=>m.remove();$('#y').onclick=()=>{const keep={name:S.name,breath:S.breath,voice:S.voice};S=Object.assign(defaults(),keep);save();m.remove();parent()}};
+}
+
+home();
+}
+</script>
+</body>
+</html>
