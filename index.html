@@ -767,6 +767,16 @@ const ART=[
 ['wissen','Kuckucksuhr','Die Kuckucksuhr','Kuckucksuhren kommen aus dem Schwarzwald. Zu jeder vollen Stunde springt ein kleiner Vogel heraus und ruft. Viele denken, sie kämen aus der Schweiz.','Woher kommen Kuckucksuhren?','Aus dem Schwarzwald',['Aus der Schweiz','Von der Nordsee','Aus dem Harz']],
 ['wissen','Leuchtturm','Das Licht des Leuchtturms','Leuchttürme zeigen Schiffen nachts den Weg. Jeder Leuchtturm hat sein eigenes Blinkzeichen. So wissen die Seeleute genau, welchen Leuchtturm sie gerade sehen.','Warum hat jeder Leuchtturm ein eigenes Blinkzeichen?','Damit Seeleute ihn erkennen',['Weil es schöner aussieht','Um Strom zu sparen','Damit Vögel ihn finden']],
 ['wissen','Strandkorb','Der Strandkorb','Der Strandkorb wurde 1882 in Rostock erfunden. Er schützt am Strand vor Wind und Sonne. An Nord- und Ostsee gehört er bis heute einfach dazu.','In welcher Stadt wurde der Strandkorb erfunden?','Rostock',['München','Köln','Frankfurt']]];
+function fetchPics(titles){
+  const need=uniq((titles||[]).filter(t=>t&&typeof t==='string'&&!IMG[t])),jobs=[];
+  for(let i=0;i<need.length;i+=40)jobs.push(need.slice(i,i+40));
+  return Promise.all(jobs.map(ch=>fetch('https://de.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=600&pilimit=50&titles='+encodeURIComponent(ch.join('|'))).then(r=>r.json()).then(j=>{
+    const q=j.query||{},map={};ch.forEach(t=>{map[t]=t});
+    (q.normalized||[]).concat(q.redirects||[]).forEach(n=>{Object.keys(map).forEach(k=>{if(map[k]===n.from)map[k]=n.to})});
+    const pg=q.pages||{};Object.keys(pg).forEach(id=>{const p=pg[id];if(p.thumbnail&&p.thumbnail.source&&!/\.svg/i.test(p.thumbnail.source))ch.forEach(t=>{if(map[t]===p.title)IMG[t]=p.thumbnail.source})});
+  }).catch(()=>{})));
+}
+const extraP=fetch('stories.json?t='+Date.now()).then(r=>r.json()).then(a=>{if(!Array.isArray(a))return;a.forEach(x=>{if(Array.isArray(x)&&x.length===7&&TOP[x[0]]&&Array.isArray(x[6])&&x[6].length>=2)ART.push(x)});return (imgP||Promise.resolve()).then(()=>fetchPics(a.map(x=>x&&x[1])))}).catch(()=>{});
 const KITCHEN=[['Plätzchen backen',['Butter, Zucker und Eier verrühren','Mehl dazugeben und kneten','Teig kalt stellen','Teig ausrollen','Plätzchen ausstechen','Im Ofen backen']]].concat(PLANS.filter(p=>p[0]==='Tee kochen'||p[0]==='Kuchen backen'));
 const SOFTOK=['Genau!','Ja, so ist es.','Stimmt!','Ja, genau.'];
 let soft=false;
@@ -854,6 +864,7 @@ async function edition(){
   view='session';stepNo=0;stepTot=11;soft=true;attnSec=null;
   const L=S.levels,R={lesen:[]},base=!S.sessions.length,t0=Date.now();
   if(imgState!=='ok'){app.innerHTML='<main><h2>Einen Moment …</h2><p class="lead">Die Zeitung wird gerade gedruckt.</p></main>';await Promise.race([loadImgs(),new Promise(r=>setTimeout(r,8000))])}
+  await Promise.race([extraP,new Promise(r=>setTimeout(r,4000))]);
   let a1=-1;
   try{
     R.orient=await mOrient(L.orient);
