@@ -118,10 +118,59 @@ textarea{width:100%;height:120px;font:13px/1.4 monospace;border-radius:10px;bord
 @media(max-width:560px){.dom{grid-template-columns:minmax(0,1fr) 4.5em}.dom .lvw{grid-column:1/-1}.cal b{min-width:0}.cal div{flex-direction:column;gap:2px}}
 </style>
 
+<style>
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.gcard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:0 0 16px;overflow:hidden;min-height:230px}
+.gcard img,.gcard .gi{width:100%;height:140px;object-fit:cover;display:block;background:var(--okBg)}
+.gcard .gi{display:grid;place-items:center;color:var(--ink)}.gcard .gi svg{height:120px;width:auto;max-width:100%}.gcard .gi .clock{width:auto;height:120px;margin:0}
+.gcard b{font-size:23px;padding:12px 16px 0;line-height:1.2}.gcard span{font-size:17px;color:var(--soft);padding:4px 16px 0;line-height:1.3}
+@media(max-width:520px){.games{grid-template-columns:minmax(0,1fr)}}
+.pic{border-radius:22px;overflow:hidden;background:var(--card);margin-bottom:12px}
+.pic img{display:block;width:100%;height:clamp(220px,38vh,400px);object-fit:cover}
+.pic.sm img{height:clamp(150px,24vh,260px)}
+.pic.big img{height:clamp(300px,55vh,620px)}
+.cap{font-size:26px;font-weight:700;margin:0 0 6px}
+.mgrid{display:grid;gap:10px;margin-top:14px}.mgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.mgrid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mcard{aspect-ratio:1;border:0;border-radius:16px;padding:0;overflow:hidden;background:radial-gradient(circle at 50% 50%,#f6c14f 0,#f6c14f 16%,transparent 17%),var(--btn);position:relative}
+.mcard img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}
+.mcard.up img{opacity:1}.mcard.got{box-shadow:0 0 0 5px var(--acc)}
+.pzw{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}
+.pz{display:grid;gap:3px;background:var(--line);border-radius:12px;overflow:hidden;width:100%}
+.pt{border:0;padding:0;background-repeat:no-repeat;min-height:0;border-radius:0}
+.pt.sel{box-shadow:inset 0 0 0 6px var(--acc)}
+.pv img{width:100%;border-radius:10px;display:block}
+@media(max-width:600px){.pzw{grid-template-columns:minmax(0,1fr)}.pv{max-width:170px}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
+.pgrid figure{margin:0;background:var(--card);border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.pgrid img{width:100%;height:130px;object-fit:cover;display:block}
+.pgrid figcaption{padding:6px 10px;font-size:20px;font-weight:700;text-align:center}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.slots span{width:50px;height:60px;border-bottom:4px solid var(--btn);font-size:34px;font-weight:700;display:grid;place-items:center}
+.letters{display:flex;gap:10px;flex-wrap:wrap}
+.lt{width:68px;height:74px;border-radius:16px;border:3px solid var(--line);background:var(--card);font-size:32px;font-weight:700}
+.lt.used{opacity:.25}
+.clock{width:min(78vw,340px);height:auto;display:block;margin:6px auto 4px;color:var(--ink)}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,440px);margin:14px auto;border:4px solid var(--ink);border-radius:10px;overflow:hidden}
+.sc{aspect-ratio:1;border:1px solid var(--line);background:var(--card);font-size:40px;font-weight:700;color:var(--ok);border-radius:0;padding:0}
+.sc.giv{color:var(--ink);background:var(--okBg)}.sc.sel{background:#fde7b5;color:#14263a}
+.sc.c1{border-right:3px solid var(--ink)}.sc.r1{border-bottom:3px solid var(--ink)}
+.nums{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.nb{width:84px;height:84px;border-radius:20px;border:0;background:var(--btn);color:var(--btnInk);font-size:38px;font-weight:700}
+.garden svg{width:100%;height:auto;display:block}
+.card.garden{padding:14px 18px 12px;margin:22px 0 0}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.center{text-align:center}
+.half{flex:1 1 220px}
+.go.liked{background:#fde3e8;color:#b3264a;border-color:#e8697d}
+.play{display:flex;align-items:flex-end;gap:6px;height:90px;max-width:420px}
+.play div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--soft)}
+.play i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
+</style>
+
 <script>
 (function(){"use strict";
 /* ---------- Inhalte ---------- */
-const DOM={mem:'Wörter merken',names:'Namen',words:'Wortfindung',orient:'Orientierung & Termine',plan:'Planen',attn:'Aufmerksamkeit',calc:'Rechnen'};
+const DOM={orient:'Orientierung (Tag, Monat)',words:'Wortfindung (Bilder benennen)',lesen:'Textverständnis (direkt danach)',mem:'Gedächtnis (später erinnern)',plan:'Planen (Reihenfolge)',calc:'Rechnen'};
 const WORDS=['Apfel','Hut','Brücke','Kerze','Garten','Löffel','Vogel','Schlüssel','Teppich','Wolke','Geige','Tomate','Sessel','Brief','Laterne','Muschel','Uhr','Rose','Eimer','Kirche','Pinsel','Zitrone','Mantel','Fenster','Anker','Birne','Trommel','Koffer','Tanne','Kissen','Pferd','Leiter','Schere','Bank','Ring','Glocke','Brille','Teller','Boot','Schaf'];
 const DEFS=[
 [1,'Damit schneidet man Papier.','Schere',['Gabel','Kamm','Besen']],
@@ -181,9 +230,10 @@ const app=$('#app');
 
 /* ---------- Speicher ---------- */
 const KEY='gedaechtnis-v1';
-const defaults=()=>({v:1,name:'',breath:true,voice:false,levels:{mem:2,names:2,words:2,orient:1,plan:2,attn:2,calc:2},start:null,sessions:[],updatedAt:0});
+const defaults=()=>({v:1,name:'',breath:true,voice:false,sound:true,flowers:0,glv:{},rounds:[],play:{},int:{},seen:{},seenNews:{},levels:{mem:2,names:2,words:2,orient:1,plan:2,attn:2,calc:2,lesen:2},start:null,sessions:[],updatedAt:0});
 let S=defaults();
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(defaults(),r)}catch(e){}
+S.levels=Object.assign(defaults().levels,S.levels||{});
 let db=null,ref=null,remoteReady=false,syncNote='Gespeichert auf diesem Gerät';
 function save(){S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(ref&&remoteReady){ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{})}}
 (async()=>{try{
@@ -207,9 +257,9 @@ let view='home',pending=null,stepNo=0,stepTot=9;
 function waitFor(setup){return new Promise((res,rej)=>{pending=rej;setup(v=>{pending=null;res(v)})})}
 const sleep=ms=>waitFor(d=>setTimeout(d,ms));
 function show(html,speak){
-  app.innerHTML=`<div class="top"><div class="bar"><i style="width:${Math.round(100*stepNo/stepTot)}%"></i></div><button class="ghost" id="pause">Pause</button></div><main>${html}</main>`;
+  app.innerHTML=`<div class="top"><div class="bar"><i style="width:${Math.round(100*stepNo/stepTot)}%"></i></div><button class="ghost" id="pause">${view==='game'||view==='read'?'Zurück':'Pause'}</button></div><main>${html}</main>`;
   window.scrollTo(0,0);
-  $('#pause').onclick=askPause;
+  $('#pause').onclick=(view==='game'||view==='read')?()=>{if(pending){const r=pending;pending=null;r(new Error('stop'))}}:askPause;
   const sb=$('#sayBtn');if(sb)sb.onclick=()=>say(speak,true);
   if(speak)say(speak);
 }
@@ -226,15 +276,15 @@ async function intro(title,text){
   show(`${sayBtn}<p class="small">Übung ${stepNo} von ${stepTot}</p><h1>${esc(title)}</h1><p class="lead">${esc(text)}</p><button class="go" id="ok">Los geht's</button>`,title+'. '+text);
   await waitFor(d=>$('#ok').onclick=d);
 }
-async function mc(q,opts,ans,pre=''){
-  const o=shuffle(opts);
+async function mc(q,opts,ans,pre,fixed){
+  pre=pre||'';const o=fixed?opts.slice():shuffle(opts);
   show(`${sayBtn}${pre}<h2>${esc(q)}</h2><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}">${esc(x)}</button>`).join('')}</div><p class="fb" id="fb"></p>`,q);
   const i=await waitFor(d=>$$('.opt').forEach(b=>b.onclick=()=>d(+b.dataset.i)));
   const ok=o[i]===ans;
   $$('.opt').forEach((b,j)=>{b.disabled=true;if(o[j]===ans)b.classList.add('right');else if(j===i)b.classList.add('miss')});
   const fb=$('#fb');
-  if(ok){fb.textContent=pick(PRAISE);await sleep(1300)}
-  else{fb.textContent='Gut versucht. Richtig ist: '+ans;fb.insertAdjacentHTML('afterend','<button class="go" id="nx">Weiter</button>');await waitFor(d=>$('#nx').onclick=d)}
+  if(ok){fb.textContent=pick(soft?SOFTOK:PRAISE);chime();await sleep(1300)}
+  else{fb.textContent=(soft?'Übrigens: ':'Gut versucht. Richtig ist: ')+ans;fb.insertAdjacentHTML('afterend','<button class="go" id="nx">Weiter</button>');await waitFor(d=>$('#nx').onclick=d)}
   return ok;
 }
 
@@ -266,13 +316,15 @@ async function memRecall(w){
   await waitFor(d=>$('#nx').onclick=d);
   return Math.max(0,(hit-fa))/w.length;
 }
+const calHtml=t=>`<div class="cal">${t.map(x=>`<div><b>${esc(x.d)}, ${esc(x.t)}</b><span>${esc(x.w)}</span></div>`).join('')}</div>`;
 async function termEncode(L){
-  const k=L<=2?1:L<=5?2:3,days=pickN(TDAYS,k),times=pickN(TIMES,k),what=pickN(TERM,k);
-  const t=days.map((d,i)=>({d,t:times[i],w:what[i]}));
-  await intro('Termine','Hier sind ein paar ausgedachte Termine für diese Woche. Merke sie dir, später frage ich danach.');
-  show(`${sayBtn}<h2>Deine Termine diese Woche</h2><div class="cal">${t.map(x=>`<div><b>${esc(x.d)}, ${esc(x.t)}</b><span>${esc(x.w)}</span></div>`).join('')}</div><button class="go" id="ok">Ich habe sie mir angesehen</button>`,t.map(x=>x.d+', '+x.t+': '+x.w).join('. '));
-  await waitFor(d=>$('#ok').onclick=d);
-  return t;
+  const look=L<=3,k=L<=1?1:L<=3?2:L<=5?1:2,days=pickN(TDAYS,k),times=pickN(TIMES,k),what=pickN(TERM,k);
+  const t=days.map((d,i)=>({d:d,t:times[i],w:what[i]}));
+  if(look)return {t:t,look:true};
+  await intro('Termine merken','Hier sind ausgedachte Termine für diese Woche. Merke sie dir, später frage ich danach.');
+  show(`${sayBtn}<h2>Deine Termine diese Woche</h2>${calHtml(t)}<button class="go" id="ok">Ich habe sie mir angesehen</button>`,t.map(x=>x.d+', '+x.t+': '+x.w).join('. '));
+  await waitFor(d=>{$('#ok').onclick=d});
+  return {t:t,look:false};
 }
 async function wordsEx(L){
   await intro('Wörter finden','Ich beschreibe etwas. Tippe auf das passende Wort.');
@@ -326,19 +378,20 @@ async function attnEx(L){
 }
 async function orientEx(L,terms){
   const now=new Date(),wd=WD[now.getDay()];
-  await intro('Heute und deine Termine','Ein paar Fragen zu heute und zu deinen Terminen von vorhin. Ein Blick auf den Kalender ist erlaubt.');
+  await intro('Heute und deine Termine',terms.look?'Ein paar Fragen zu heute und zu deinem Kalender. Beim Kalender darfst du einfach nachschauen.':'Ein paar Fragen zu heute und zu deinen Terminen von vorhin.');
   let ok=0,tot=0;const no=L<=2?3:4;
   tot++;if(await mc('Welcher Wochentag ist heute?',[wd].concat(pickN(WD.filter(x=>x!==wd),no-1)),wd))ok++;
   if(L<3){const s=season(now.getMonth());tot++;if(await mc('Welche Jahreszeit haben wir gerade?',['Frühling','Sommer','Herbst','Winter'].slice(0,4).filter(x=>x===s).concat(pickN(['Frühling','Sommer','Herbst','Winter'].filter(x=>x!==s),no-1)),s))ok++}
   else{const m=MO[now.getMonth()];tot++;if(await mc('Welcher Monat ist gerade?',[m].concat(pickN(MO.filter(x=>x!==m),no-1)),m))ok++}
   show(`<div class="card"><p class="small">Zur Erinnerung</p><h1>Heute ist ${esc(wd)}, der ${now.getDate()}. ${esc(MO[now.getMonth()])} ${now.getFullYear()}.</h1><p class="lead">Es ist ${esc(season(now.getMonth()))}.</p></div><button class="go" id="ok">Weiter</button>`,`Heute ist ${wd}, der ${now.getDate()}. ${MO[now.getMonth()]}.`);
   await waitFor(d=>$('#ok').onclick=d);
-  for(const t of terms){
+  for(const t of terms.t){
     const a=t.d+', '+t.t,set=new Set([a]);
     const d2=pick(TDAYS.filter(x=>x!==t.d)),t2=pick(TIMES.filter(x=>x!==t.t));
     [t.d+', '+t2,d2+', '+t.t,d2+', '+t2].forEach(x=>set.add(x));
     while(set.size<4)set.add(pick(TDAYS)+', '+pick(TIMES));
-    tot++;if(await mc(`Wann bist du ${t.w}?`,[...set].slice(0,no),a))ok++;
+    const pre=terms.look?'<p class="small">Hier ist dein Kalender. Schau einfach nach:</p>'+calHtml(terms.t):'';
+    tot++;if(await mc(`Wann bist du ${t.w}?`,[...set].slice(0,no),a,pre))ok++;
   }
   return ok/tot;
 }
@@ -374,7 +427,7 @@ async function breathe(inSession){
 let attnSec=null;
 async function runSession(){
   view='session';stepNo=0;stepTot=9;attnSec=null;
-  const L=S.levels,R={},base=!S.sessions.length,t0=Date.now();
+  const L=S.levels,R={},base=!S.sessions.length,t0=Date.now();stepTot=L.orient<=3?8:9;
   try{
     if(S.breath)await breathe(true);
     const mw=await memEncode(L.mem);
@@ -402,36 +455,434 @@ function finish(R,base,t0,partial){
     if(base&&!S.start)rec.base=true;
     S.sessions.push(rec);if(S.sessions.length>300)S.sessions=S.sessions.slice(-300);
     if(base&&!S.start&&!partial)S.start=Object.assign({},S.levels);
+    S.flowers+=partial?1:3;addPlay(Math.round((Date.now()-t0)/1000));
     save();
   }
   view='end';
-  app.innerHTML=`<main><div class="hero">${heroSvg()}<div class="hi"><h1>${partial?'Schön, dass du da warst!':'Geschafft. Das hast du schön gemacht!'}</h1></div></div><p class="lead">${partial?'Du hast heute schon etwas für dich getan. Morgen geht es entspannt weiter.':'Du hast heute alle Übungen gemacht. Morgen warten neue auf dich.'}</p>${S.breath?'':'<button class="go alt" id="br">Noch einmal ruhig atmen</button>'}<button class="go" id="hm">Zur Startseite</button></main>`;
-  say(partial?'Schön, dass du da warst!':'Geschafft. Das hast du schön gemacht!');
-  $('#hm').onclick=home;const b=$('#br');if(b)b.onclick=async()=>{await breathe(false);home()};
+  app.innerHTML=`<main><div class="hero">${heroSvg()}<div class="hi"><h1>${partial?'Schön, dass du da warst!':'Das war die Zeitung von heute.'}</h1></div></div><p class="lead">${partial?'Morgen gibt es eine neue Ausgabe.':'Morgen gibt es eine neue Ausgabe. Wenn du magst, kannst du jetzt noch weiterlesen.'}</p>${S.breath?'':'<button class="go alt" id="br">Noch einmal ruhig atmen</button>'}<div class="card garden"><b>${partial?'Eine neue Blume':'Drei neue Blumen'} in deinem Garten!</b>${garden(S.flowers)}</div><button class="go" id="more" style="background:var(--acc);color:#2a1d00">Weiterlesen</button><button class="go alt" id="rmb">Rätselecke</button><button class="go alt" id="hm">Zur Startseite</button></main>`;
+  say(partial?'Schön, dass du da warst!':'Das war die Zeitung von heute.');
+  $('#hm').onclick=home;$('#rmb').onclick=room;$('#more').onclick=readMore;const b=$('#br');if(b)b.onclick=async()=>{await breathe(false);home()};
 }
 
 /* ---------- Startseite ---------- */
 function heroSvg(){return `<svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4dc"/><stop offset="1" stop-color="#f6d9a2"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#f2b33d"/><stop offset="1" stop-color="#f2b33d" stop-opacity="0"/></radialGradient></defs><rect width="800" height="340" fill="url(#sky)"/><circle cx="560" cy="200" r="150" fill="url(#sun)" opacity=".55"/><circle cx="560" cy="200" r="58" fill="#f6c14f"/><path d="M0 230C120 190 220 200 330 225S560 260 800 205V340H0z" fill="#6f9ec4"/><path d="M0 270C160 235 300 250 430 268S650 290 800 255V340H0z" fill="#3f709b"/><path d="M0 300C200 280 380 292 560 305S720 312 800 300V340H0z" fill="#1f4e79"/></svg>`}
 function home(){
   view='home';try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
-  const now=new Date(),h=now.getHours(),gr=h<11?'Guten Morgen':h<17?'Guten Tag':'Guten Abend';
+  if(imgState==='idle')loadImgs();
+  const now=new Date(),hh=now.getHours(),gr=hh<11?'Guten Morgen':hh<17?'Guten Tag':'Guten Abend';
   const played=new Set(S.sessions.map(s=>s.d)),today=ymd(now),done=played.has(today);
   const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
   const week=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
   app.innerHTML=`<main><div class="hero">${heroSvg()}<div class="hi"><h1>${gr}${S.name?', '+esc(S.name):''}!</h1><div style="font-size:24px">Heute ist ${WD[now.getDay()]}, der ${now.getDate()}. ${MO[now.getMonth()]}.</div></div></div>
-  <p class="lead">${done?'Du hast heute schon geübt. Wunderbar! Wenn du magst, kannst du noch einmal üben.':'Deine Übungen für heute dauern etwa zehn Minuten. Es gibt kein Richtig oder Falsch, das dich bewertet.'}</p>
+  <p class="lead">${done?'Die Zeitung von heute hast du schon gelesen. Hier kannst du einfach weiterlesen.':'Deine Zeitung für heute ist da, mit schönen Geschichten und Bildern.'}</p>
   <div class="week" aria-label="Diese Woche">${week.map(d=>`<span class="${played.has(ymd(d))?'on':''} ${ymd(d)===today?'today':''}">${WD[d.getDay()].slice(0,2)}</span>`).join('')}</div>
-  <button class="go" id="start">${done?'Noch einmal üben':'Heutige Übungen starten'}</button>
+  <button class="go" id="start">${done?'Weiterlesen':'Meine Zeitung von heute'}</button>
+  <button class="go" id="cute" style="background:var(--acc);color:#2a1d00">Süße Tierbilder</button>
+  <button class="go alt" id="room">Rätselecke</button>
+  <div class="card garden"><div class="row2"><b>Dein Garten</b><span class="small">${S.flowers} ${S.flowers===1?'Blume':'Blumen'}</span></div>${garden(S.flowers)}${S.flowers?'':'<p class="small" style="margin:6px 0 0">Für jede Zeitung und jedes Rätsel wächst hier eine Blume.</p>'}</div>
   <button class="go alt" id="breath">Nur ruhig atmen</button>
-  <button class="go alt" id="voice">${SPK} Vorlesen: ${S.voice?'an':'aus'}</button>
+  <div class="row2"><button class="go alt half" id="voice">${SPK} Vorlesen: ${S.voice?'an':'aus'}</button><button class="go alt half" id="snd">Ton: ${S.sound?'an':'aus'}</button></div>
   <button class="hold" id="hold">Für Angehörige: gedrückt halten<i></i></button></main>`;
-  $('#start').onclick=()=>{say('Los geht es.');runSession()};
-  $('#breath').onclick=async()=>{view='breath';stepNo=0;await breathe(false);home()};
+  window.scrollTo(0,0);
+  $('#start').onclick=()=>{if(done)readMore();else edition()};
+  $('#room').onclick=room;
+  $('#cute').onclick=()=>playGame(GAMES.filter(g=>g.id==='album')[0]);
+  $('#breath').onclick=async()=>{view='breath';stepNo=0;try{await breathe(false)}catch(e){}home()};
   $('#voice').onclick=()=>{S.voice=!S.voice;save();if(S.voice)say('Ich lese dir ab jetzt alles vor.',true);home()};
+  $('#snd').onclick=()=>{S.sound=!S.sound;save();chime();home()};
   const hb=$('#hold');let tm=null;
   const down=e=>{e.preventDefault();hb.classList.add('down');tm=setTimeout(parent,1600)},up=()=>{hb.classList.remove('down');clearTimeout(tm)};
   hb.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(t=>hb.addEventListener(t,up));
   hb.addEventListener('contextmenu',e=>e.preventDefault());
+}
+
+/* ---------- Fotos ---------- */
+const PICS=[
+['Hauskatze','Katze','t',1],['Haushund','Hund','t'],['Hauspferd','Pferd','t'],['Hausrind','Kuh','t'],['Hausschaf','Schaf','t'],['Hausschwein','Schwein','t'],['Hausziege','Ziege','t'],['Haushuhn','Huhn','t'],['Afrikanischer Elefant','Elefant','t'],['Giraffen','Giraffe','t'],['Löwe','Löwe','t'],['Eurasisches Eichhörnchen','Eichhörnchen','t',1],['Braunbrustigel','Igel','t',1],['Rotfuchs','Fuchs','t'],['Weißstorch','Storch','t'],['Rotkehlchen','Rotkehlchen','t'],['Eisbär','Eisbär','t'],['Steppenzebra','Zebra','t'],['Dromedar','Kamel','t'],['Kaiserpinguin','Pinguin','t'],['Siebenpunkt-Marienkäfer','Marienkäfer','t'],['Tagpfauenauge','Schmetterling','t'],['Stockente','Ente','t'],['Westliche Honigbiene','Biene','t'],['Hauskaninchen','Kaninchen','t',1],['Steinadler','Adler','t'],['Großer Tümmler','Delfin','t'],['Uhu','Uhu','t'],['Hausesel','Esel','t'],
+['en:Kitten','Kätzchen','t',1],['en:Puppy','Welpe','t',1],['en:Foal','Fohlen','t',1],['Kleiner Panda','Roter Panda','t',1],['Koala','Koala','t',1],['Eurasischer Fischotter','Otter','t',1],['Großer Panda','Panda','t',1],['Seehund','Seehund','t',1],['Hausmeerschweinchen','Meerschweinchen','t',1],['Alpaka','Alpaka','t',1],['Goldhamster','Hamster','t',1],['Erdmännchen','Erdmännchen','t',1],['Küken','Küken','t',1],
+['Kulturapfel','Apfel','e'],['Banane','Banane','e'],['Gartenerdbeere','Erdbeere','e'],['Süßkirsche','Kirsche','e'],['Zitrone','Zitrone','e'],['Ananas','Ananas','e'],['Wassermelone','Melone','e'],['Möhre','Möhre','e'],['Tomate','Tomate','e'],['Kartoffel','Kartoffel','e'],['Brokkoli','Brokkoli','e'],['Gemüsepaprika','Paprika','e'],['Kulturbirne','Birne','e'],['Laugenbrezel','Brezel','e'],['Croissant','Croissant','e'],['Gartenkürbis','Kürbis','e'],['Echte Walnuss','Walnuss','e'],['Kiwifrucht','Kiwi','e'],['Schwarzwälder Kirschtorte','Kirschtorte','e'],
+['Sonnenblume','Sonnenblume','b'],['Tulpen','Tulpe','b'],['Gänseblümchen','Gänseblümchen','b'],['Gewöhnlicher Löwenzahn','Löwenzahn','b'],['Klatschmohn','Mohnblume','b'],['Echter Lavendel','Lavendel','b'],['Kornblume','Kornblume','b'],['Maiglöckchen','Maiglöckchen','b'],['Alpen-Edelweiß','Edelweiß','b'],['Rosen','Rose','b'],['Kleines Schneeglöckchen','Schneeglöckchen','b'],['Seerosen','Seerose','b'],
+['Fahrrad','Fahrrad','d'],['Regenschirm','Regenschirm','d'],['Gitarre','Gitarre','d'],['Klavier','Klavier','d'],['Violine','Geige','d'],['Leuchtturm','Leuchtturm','d'],['Windmühle','Windmühle','d'],['Heißluftballon','Heißluftballon','d'],['Straßenbahn','Straßenbahn','d'],['Dampflokomotive','Dampflok','d'],['Brille','Brille','d'],['Traktor','Traktor','d'],['Segelboot','Segelboot','d'],['Armbanduhr','Uhr','d'],['Nähmaschine','Nähmaschine','d'],['Kuckucksuhr','Kuckucksuhr','d'],['Gartenzwerg','Gartenzwerg','d'],['Strandkorb','Strandkorb','d'],['Riesenrad','Riesenrad','d']];
+const ORTE=[['Brandenburger Tor','Brandenburger Tor','Berlin',1],['Berliner Fernsehturm','Fernsehturm','Berlin',1],['Kölner Dom','Kölner Dom','Köln',1],['Schloss Neuschwanstein','Schloss Neuschwanstein','Füssen',1],['Holstentor','Holstentor','Lübeck',1],['Frauenkirche (Dresden)','Frauenkirche','Dresden',1],['Elbphilharmonie','Elbphilharmonie','Hamburg',1],['Völkerschlachtdenkmal','Völkerschlachtdenkmal','Leipzig',1],['Ulmer Münster','Ulmer Münster','Ulm',1],['Fernsehturm Stuttgart','Fernsehturm','Stuttgart',1],['Heidelberger Schloss','Heidelberger Schloss','Heidelberg',1],['Frauenkirche (München)','Frauenkirche','München',1],
+['Eiffelturm','Eiffelturm','Paris',0],['Kolosseum','Kolosseum','Rom',0],['Freiheitsstatue','Freiheitsstatue','New York',0],['Tower Bridge','Tower Bridge','London',0],['Schiefer Turm von Pisa','Schiefer Turm','Pisa',0],['Sydney Opera House','Opernhaus','Sydney',0],['Golden Gate Bridge','Golden Gate Bridge','San Francisco',0],['Sagrada Família','Sagrada Família','Barcelona',0],['Atomium','Atomium','Brüssel',0],['Akropolis (Athen)','Akropolis','Athen',0],['Markusplatz','Markusplatz','Venedig',0]];
+const CATN={t:'Tier',e:'Essen',b:'Blume',d:'Ding'};
+let IMG={},imgState='idle',imgP=null;
+function loadImgs(){
+  if(imgP)return imgP;
+  try{const c=JSON.parse(localStorage.getItem('gd-img2')||'null');if(c&&c.m&&Date.now()-c.t<10*864e5&&Object.keys(c.m).length>30){IMG=c.m;imgState='ok';imgP=Promise.resolve();return imgP}}catch(e){}
+  imgState='loading';
+  const keys=uniq(PICS.map(p=>p[0]).concat(ORTE.map(o=>o[0]),ART.map(a=>a[1]))),jobs=[];
+  ['de','en'].forEach(w=>{const ks=keys.filter(k=>(k.indexOf('en:')===0)===(w==='en'));for(let i=0;i<ks.length;i+=40)jobs.push({w:w,ks:ks.slice(i,i+40)})});
+  imgP=Promise.all(jobs.map(job=>{const tt=job.ks.map(k=>k.replace(/^en:/,''));return fetch('https://'+job.w+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=600&pilimit=50&titles='+encodeURIComponent(tt.join('|'))).then(r=>r.json()).then(j=>{
+    const q=j.query||{},map={};tt.forEach(t=>{map[t]=t});
+    const fix=arr=>(arr||[]).forEach(n=>{Object.keys(map).forEach(k=>{if(map[k]===n.from)map[k]=n.to})});
+    fix(q.normalized);fix(q.redirects);
+    const byT={};Object.keys(q.pages||{}).forEach(id=>{const p=q.pages[id];if(p.thumbnail&&p.thumbnail.source&&!/\.svg/i.test(p.thumbnail.source))byT[p.title]=p.thumbnail.source});
+    job.ks.forEach((k,i)=>{if(byT[map[tt[i]]])IMG[k]=byT[map[tt[i]]]});
+  }).catch(()=>{})})).then(()=>{imgState=Object.keys(IMG).length>30?'ok':'fail';if(imgState==='ok'){try{localStorage.setItem('gd-img2',JSON.stringify({t:Date.now(),m:IMG}))}catch(e){}}else imgP=null});
+  return imgP;
+}
+const pics=cats=>PICS.filter(p=>IMG[p[0]]&&(!cats||cats.indexOf(p[2])>=0)).map(p=>({src:IMG[p[0]],name:p[1],cat:p[2],cute:!!p[3]}));
+const cutes=()=>pics(['t']).filter(p=>p.cute);
+const orte=()=>ORTE.filter(o=>IMG[o[0]]).map(o=>({src:IMG[o[0]],name:o[1],city:o[2],de:o[3]}));
+const img=p=>`<img src="${esc(p.src)}" alt="">`;
+const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+function bar(){const i=$('.bar i');if(i)i.style.width=(stepTot?Math.round(100*stepNo/stepTot):0)+'%'}
+
+/* ---------- Ton und Garten ---------- */
+let AC=null;
+function chime(){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;[523,659,784].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=t+i*.09;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.15,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.6);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+.65)})}catch(e){}}
+function garden(n){
+  const W=760,H=130,shown=Math.min(n,60),cols=['#f2b33d','#e8697d','#b58ce0','#f08a3c','#f7d64a','#5fa8e8','#ff9fb8'];let f='';
+  for(let i=0;i<shown;i++){const x=18+((i*61)%724),h=28+((i*37)%58),y=H-10,c=cols[i%7],s=7+(i%3)*2;
+    f+=`<path d="M${x} ${y}V${y-h}" stroke="#4f8a3c" stroke-width="3"/><ellipse cx="${x+7}" cy="${y-h*.4}" rx="8" ry="3.5" fill="#5f9e46" transform="rotate(-30 ${x+7} ${y-h*.4})"/>`+[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-h-s*.8}" rx="${s*.55}" ry="${s*.9}" fill="${c}" transform="rotate(${a} ${x} ${y-h})"/>`).join('')+`<circle cx="${x}" cy="${y-h}" r="${s*.45}" fill="#7a4a12"/>`}
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect y="${H-12}" width="${W}" height="12" rx="6" fill="#8a6a45"/>${f}</svg>`;
+}
+function addPlay(sec){const k=ymd(new Date());S.play[k]=(S.play[k]||0)+Math.max(0,sec);const ks=Object.keys(S.play).sort();while(ks.length>120)delete S.play[ks.shift()]}
+
+/* ---------- Spiele ---------- */
+async function gMemory(lv){
+  const n=[3,4,6,8,10][lv-1],cu=cutes(),ps=cu.length>=n?pickN(cu,n):pickN(pics(),n),cards=shuffle(ps.concat(ps));
+  let open=[],found=0,miss=0,busy=false;stepTot=n;stepNo=0;
+  show(`${sayBtn}<h2>Finde die Paare</h2><p class="small">Tippe zwei Karten an. Sind sie gleich, bleiben sie offen.</p><div class="mgrid ${n<=3?'c3':'c4'}">${cards.map((c,i)=>`<button class="mcard" data-i="${i}" aria-label="Karte">${img(c)}</button>`).join('')}</div><p class="fb" id="fb"></p>`,'Finde die Paare. Tippe zwei Karten an.');
+  await waitFor(done=>$$('.mcard').forEach(b=>{b.onclick=()=>{
+    if(busy||b.classList.contains('up'))return;
+    b.classList.add('up');open.push(b);
+    if(open.length===2){const a=cards[+open[0].dataset.i],c=cards[+open[1].dataset.i];
+      if(a.name===c.name){open.forEach(x=>x.classList.add('got'));open=[];found++;stepNo=found;bar();chime();$('#fb').textContent=a.name+'! '+pick(PRAISE);if(found===n)setTimeout(done,1400)}
+      else{busy=true;miss++;setTimeout(()=>{open.forEach(x=>x.classList.remove('up'));open=[];busy=false},1400)}}
+  }}));
+  return Math.min(1,n/(n+Math.max(0,miss-n)*.6));
+}
+async function gWhat(lv){
+  const all=pics(lv<=1?['t','e']:null),items=pickN(all,8),no=lv<=2?3:4;let ok=0;stepTot=items.length;stepNo=0;
+  for(const p of items){stepNo++;const pool=all.filter(x=>x.name!==p.name&&(lv>=4?x.cat===p.cat:true));
+    if(await mc('Was ist das?',[p.name].concat(pickN(pool,no-1).map(x=>x.name)),p.name,`<div class="pic">${img(p)}</div>`))ok++}
+  return ok/items.length;
+}
+async function gPuzzle(lv){
+  const n=[2,3,3,4,4][lv-1],cu=cutes(),p=pick(cu.length&&rnd(3)?cu:pics()),N=n*n;
+  const ar=await new Promise(res=>{const im=new Image();const to=setTimeout(()=>res(4/3),6000);im.onload=()=>{clearTimeout(to);res(im.naturalWidth/im.naturalHeight||4/3)};im.onerror=()=>{clearTimeout(to);res(4/3)};im.src=p.src});
+  let ord;do{ord=shuffle([...Array(N).keys()])}while(ord.some((v,i)=>v===i)&&N>4||ord.every((v,i)=>v===i));
+  let sel=-1,moves=0,doneF=null;stepTot=N;stepNo=0;
+  const pos=v=>(n>1?(v%n)*100/(n-1):0)+'% '+(n>1?Math.floor(v/n)*100/(n-1):0)+'%';
+  const correct=()=>ord.filter((v,i)=>v===i).length;
+  const draw=()=>{const z=$('#pz');if(!z)return;z.innerHTML=ord.map((v,i)=>`<button class="pt${i===sel?' sel':''}" data-i="${i}" aria-label="Teil" style="background-image:url('${esc(p.src)}');background-size:${n*100}% ${n*100}%;background-position:${pos(v)}"></button>`).join('');stepNo=correct();bar();$$('.pt').forEach(b=>{b.onclick=()=>tap(+b.dataset.i)})};
+  const tap=i=>{if(sel<0){sel=i;draw();return}if(sel===i){sel=-1;draw();return}const t=ord[sel];ord[sel]=ord[i];ord[i]=t;sel=-1;moves++;draw();if(correct()===N){$('#fb').textContent='Wunderbar, das Bild ist fertig: '+p.name+'!';chime();setTimeout(()=>{if(doneF)doneF()},1900)}};
+  show(`${sayBtn}<h2>Setze das Bild wieder zusammen</h2><p class="small">Tippe zwei Teile nacheinander an, dann tauschen sie die Plätze.</p><div class="pzw"><div class="pz" id="pz" style="grid-template-columns:repeat(${n},minmax(0,1fr));grid-template-rows:repeat(${n},minmax(0,1fr));aspect-ratio:${ar.toFixed(3)}"></div><div class="pv"><p class="small">So soll es aussehen:</p>${img(p)}</div></div><p class="fb" id="fb"></p>`,'Setze das Bild wieder zusammen. Tippe zwei Teile nacheinander an.');
+  draw();
+  await waitFor(d=>{doneF=d});
+  return moves<=N*1.2?1:moves<=N*2?.7:.5;
+}
+async function gMissing(lv){
+  const k=[3,4,5,6,8][lv-1],R=4;let ok=0;stepTot=R;stepNo=0;
+  for(let r=0;r<R;r++){stepNo++;
+    const set=pickN(pics(),k),gone=pick(set),rest=shuffle(set.filter(x=>x!==gone));
+    show(`${sayBtn}<h2>Schau dir diese Bilder genau an</h2><div class="pgrid">${set.map(p=>`<figure>${img(p)}<figcaption>${esc(p.name)}</figcaption></figure>`).join('')}</div><button class="go" id="ok">Ich habe sie mir angesehen</button>`,'Schau dir diese Bilder genau an: '+set.map(p=>p.name).join(', '));
+    await waitFor(d=>{$('#ok').onclick=d});
+    const opts=[gone.name].concat(pickN(rest,Math.min(lv<=2?2:3,rest.length)).map(x=>x.name));
+    if(await mc('Ein Bild ist verschwunden. Welches fehlt?',opts,gone.name,`<div class="pgrid">${rest.map(p=>`<figure>${img(p)}</figure>`).join('')}</div>`))ok++;
+  }
+  return ok/R;
+}
+async function gScramble(lv){
+  const ok1=p=>/^[A-Za-zÄÖÜäöü]+$/.test(p.name),lens=[[3,4],[4,5],[5,6],[6,8],[7,14]][lv-1];
+  let pool=pics().filter(p=>ok1(p)&&p.name.length>=lens[0]&&p.name.length<=lens[1]);if(pool.length<4)pool=pics().filter(ok1);
+  const items=pickN(pool,4);let err=0,tot=0;stepTot=items.length;stepNo=0;
+  for(const p of items){stepNo++;
+    const L=p.name.toUpperCase().split('');let order;do{order=shuffle(L.map((c,i)=>i))}while(L.length>1&&order.every((v,i)=>L[v]===L[i]));
+    let pos=0,streak=0;tot+=L.length;
+    show(`${sayBtn}<div class="pic sm">${img(p)}</div><h2>Welches Wort ist das?</h2><p class="small">Tippe die Buchstaben der Reihe nach an.</p><div class="slots" id="sl">${L.map(()=>'<span></span>').join('')}</div><div class="letters">${order.map(i=>`<button class="lt" data-c="${esc(L[i])}">${esc(L[i])}</button>`).join('')}</div><p class="fb" id="fb"></p>`,'Welches Wort ist das? Tippe die Buchstaben der Reihe nach an.');
+    await waitFor(done=>$$('.lt').forEach(b=>{b.onclick=()=>{
+      if(b.disabled||pos>=L.length)return;
+      if(b.dataset.c===L[pos]){$$('#sl span')[pos].textContent=L[pos];pos++;streak=0;b.disabled=true;b.classList.add('used');$('#fb').textContent='';if(pos===L.length){$('#fb').textContent=pick(PRAISE)+' '+p.name;chime();setTimeout(done,1500)}}
+      else{err++;streak++;b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');if(streak>=2)$('#fb').textContent='Kleiner Tipp: Der nächste Buchstabe ist '+L[pos]+'.'}
+    }}));
+  }
+  return Math.max(0,1-err/tot);
+}
+async function gSort(lv){
+  const cs=[['t','e'],['t','e','b'],['t','e','b','d'],['t','e','b','d'],['t','e','b','d']][lv-1],items=pickN(pics(cs),lv>=4?12:10);let ok=0;stepTot=items.length;stepNo=0;
+  for(const p of items){stepNo++;if(await mc('Wozu gehört das?',cs.map(c=>CATN[c]),CATN[p.cat],`<div class="pic">${img(p)}</div><p class="cap">${esc(p.name)}</p>`,true))ok++}
+  return ok/items.length;
+}
+async function gPlaces(lv){
+  const all=orte(),de=all.filter(o=>o.de),pool=lv<=2&&de.length>=4?de:all,items=pickN(pool,6),no=lv<=2?3:4;let ok=0;stepTot=items.length;stepNo=0;
+  for(const o of items){stepNo++;
+    if(lv<=1){const others=uniq(pool.map(x=>x.name)).filter(x=>x!==o.name);if(await mc('Wie heißt das?',[o.name].concat(pickN(others,no-1)),o.name,`<div class="pic">${img(o)}</div>`))ok++}
+    else{const cities=uniq((lv<=2?pool:all).map(x=>x.city)).filter(c=>c!==o.city);if(await mc('In welcher Stadt steht das?',[o.city].concat(pickN(cities,no-1)),o.city,`<div class="pic">${img(o)}</div><p class="cap">${esc(o.name)}</p>`))ok++}
+  }
+  return ok/items.length;
+}
+const PROV=[['Morgenstund hat','Gold im Mund'],['Wer anderen eine Grube gräbt,','fällt selbst hinein'],['Aller Anfang','ist schwer'],['Übung','macht den Meister'],['Wer zuletzt lacht,','lacht am besten'],['Ende gut,','alles gut'],['Lügen','haben kurze Beine'],['Der Apfel fällt nicht weit','vom Stamm'],['Viele Köche','verderben den Brei'],['Ohne Fleiß','kein Preis'],['Reden ist Silber,','Schweigen ist Gold'],['In der Ruhe','liegt die Kraft'],['Wer rastet,','der rostet'],['Kleider','machen Leute'],['Hunde, die bellen,','beißen nicht'],['Eile','mit Weile'],['Einem geschenkten Gaul','schaut man nicht ins Maul'],['Wer A sagt,','muss auch B sagen'],['Stille Wasser','sind tief'],['Der frühe Vogel','fängt den Wurm'],['Wo ein Wille ist,','ist auch ein Weg'],['Steter Tropfen','höhlt den Stein'],['Gut Ding','will Weile haben'],['Besser spät','als nie'],['Doppelt genäht','hält besser'],['Not','macht erfinderisch'],['Rom wurde auch nicht','an einem Tag erbaut'],['Wer nicht wagt,','der nicht gewinnt'],['Geteilte Freude','ist doppelte Freude'],['Was Hänschen nicht lernt,','lernt Hans nimmermehr'],['Den Letzten','beißen die Hunde'],['Ein Unglück','kommt selten allein'],['Gleich und Gleich','gesellt sich gern'],['Wer im Glashaus sitzt,','sollte nicht mit Steinen werfen'],['Man soll den Tag nicht','vor dem Abend loben']];
+async function gProverb(lv){
+  const no=lv<=2?3:4,items=pickN(PROV,8);let ok=0;stepTot=8;stepNo=0;
+  for(const it of items){stepNo++;if(await mc(it[0]+' …',[it[1]].concat(pickN(PROV.filter(x=>x[1]!==it[1]),no-1).map(x=>x[1])),it[1],'<p class="small">Wie geht das Sprichwort weiter?</p>'))ok++}
+  return ok/8;
+}
+const HW=['zwölf','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
+const hw=h=>HW[((h-1)%12)+1];
+function words(h,m){const n=h%12||12,nx=n%12+1;if(m===0)return (n===1?'ein':hw(n))+' Uhr';if(m===15)return 'Viertel nach '+hw(n);if(m===30)return 'halb '+hw(nx);if(m===45)return 'Viertel vor '+hw(nx);return m<30?m+' nach '+hw(n):(60-m)+' vor '+hw(nx)}
+function clockSvg(h,m){const R=a=>a*Math.PI/180,ha=R(((h%12)+m/60)*30),ma=R(m*6);let t='';
+  for(let i=0;i<12;i++){const a=R(i*30);t+=`<line x1="${(100+82*Math.sin(a)).toFixed(1)}" y1="${(100-82*Math.cos(a)).toFixed(1)}" x2="${(100+73*Math.sin(a)).toFixed(1)}" y2="${(100-73*Math.cos(a)).toFixed(1)}" stroke="currentColor" stroke-width="${i%3?3:6}"/><text x="${(100+58*Math.sin(a)).toFixed(1)}" y="${(100-58*Math.cos(a)+8).toFixed(1)}" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">${i||12}</text>`}
+  return `<svg class="clock" viewBox="0 0 200 200" role="img" aria-label="Uhr"><circle cx="100" cy="100" r="94" fill="var(--card)" stroke="currentColor" stroke-width="5"/>${t}<line x1="100" y1="100" x2="${(100+42*Math.sin(ha)).toFixed(1)}" y2="${(100-42*Math.cos(ha)).toFixed(1)}" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><line x1="100" y1="100" x2="${(100+68*Math.sin(ma)).toFixed(1)}" y2="${(100-68*Math.cos(ma)).toFixed(1)}" stroke="#d98b1c" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="currentColor"/></svg>`}
+async function gClock(lv){
+  const st=[60,30,15,5,15][lv-1];let ok=0;stepTot=8;stepNo=0;
+  const dig=(h,m)=>h+':'+String(m).padStart(2,'0')+' Uhr';
+  for(let q=0;q<8;q++){stepNo++;
+    const h=1+rnd(12),m=rnd(60/st)*st,fmt=lv>=5?words:dig,ans=fmt(h,m),set=[ans];
+    const cand=[[h%12+1,m],[(h+10)%12+1,m],[h,(m+30)%60],[(m/5)||12,(h%12)*5]];
+    if(st<60)cand.push([h,(m+st)%60]);
+    shuffle(cand).forEach(c=>{const s=fmt(c[0],c[1]);if(set.indexOf(s)<0&&set.length<(lv<=1?3:4))set.push(s)});
+    while(set.length<3){const s=fmt(1+rnd(12),rnd(60/st)*st);if(set.indexOf(s)<0)set.push(s)}
+    if(await mc('Wie spät ist es?',set,ans,clockSvg(h,m)))ok++;
+  }
+  return ok/8;
+}
+function countSol(v){const i=v.indexOf(0);if(i<0)return 1;const r=Math.floor(i/4),c=i%4;let n=0;
+  for(let d=1;d<=4&&n<2;d++){let okk=true;for(let k=0;k<4;k++){if(v[r*4+k]===d||v[k*4+c]===d)okk=false}const br=r-r%2,bc=c-c%2;for(let a=0;a<2;a++)for(let b=0;b<2;b++)if(v[(br+a)*4+bc+b]===d)okk=false;
+    if(okk){v[i]=d;n+=countSol(v);v[i]=0}}return n}
+async function gSudoku(lv){
+  const dp=shuffle([1,2,3,4]);let g=[[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]].map(r=>r.map(x=>dp[x-1]));
+  if(rnd(2))g=[g[1],g[0],g[2],g[3]];if(rnd(2))g=[g[0],g[1],g[3],g[2]];if(rnd(2))g=[g[2],g[3],g[0],g[1]];if(rnd(2))g=g[0].map((_,c)=>g.map(r=>r[c]));
+  const sol=[].concat(g[0],g[1],g[2],g[3]),giv=[12,10,9,8,7][lv-1];let val,shown,tries=0;
+  do{const cells=shuffle([...Array(16).keys()]);shown=cells.slice(0,giv);val=sol.map((x,i)=>shown.indexOf(i)>=0?x:0);tries++}while(countSol(val.slice())!==1&&tries<200);
+  const fixed=val.map(x=>x>0);let sel=-1,err=0;const empty=val.filter(x=>!x).length;stepTot=empty;stepNo=0;
+  const draw=()=>{const z=$('#sg');if(!z)return;z.innerHTML=val.map((x,i)=>`<button class="sc${fixed[i]?' giv':''}${i===sel?' sel':''}${i%4===1?' c1':''}${Math.floor(i/4)===1?' r1':''}" data-i="${i}">${x||''}</button>`).join('');$$('.sc').forEach(b=>{b.onclick=()=>{const i=+b.dataset.i;if(val[i])return;sel=i;draw()}})};
+  show(`${sayBtn}<h2>Mini-Sudoku</h2><p class="small">In jeder Reihe, jeder Spalte und jedem Viererblock steht jede Zahl von 1 bis 4 genau einmal. Tippe ein leeres Feld an und dann eine Zahl.</p><div class="sg" id="sg"></div><div class="nums">${[1,2,3,4].map(x=>`<button class="nb" data-n="${x}">${x}</button>`).join('')}</div><p class="fb" id="fb"></p>`,'Mini-Sudoku. In jeder Reihe, jeder Spalte und jedem Viererblock steht jede Zahl von 1 bis 4 genau einmal.');
+  draw();
+  await waitFor(done=>$$('.nb').forEach(b=>{b.onclick=()=>{
+    if(sel<0){$('#fb').textContent='Tippe zuerst ein leeres Feld an.';return}
+    const x=+b.dataset.n;
+    if(x===sol[sel]){val[sel]=x;sel=-1;stepNo++;draw();bar();$('#fb').textContent=stepNo<empty?'Richtig!':'Geschafft, alles ausgefüllt!';if(stepNo===empty){chime();setTimeout(done,1600)}}
+    else{err++;$('#fb').textContent='Die '+x+' passt hier noch nicht. Schau in die Reihe, die Spalte und den Block.'}
+  }}));
+  return Math.max(0,1-err/empty);
+}
+
+async function gAlbum(lv){
+  const items=shuffle(cutes().length>=8?cutes():pics(['t']));let i=0;stepTot=items.length;stepNo=1;
+  const draw=()=>{const p=items[i];stepNo=i+1;bar();$('#alb').innerHTML=`<div class="pic big">${img(p)}</div><h1 class="center">${esc(p.name)}</h1>`;say(p.name)};
+  show(`<div id="alb"></div><div class="row2"><button class="go alt half" id="prev">Zurück</button><button class="go half" id="next">Nächstes Bild</button></div><button class="go alt" id="fin">Fertig angeschaut</button>`,'');
+  draw();
+  $('#prev').onclick=()=>{i=(i-1+items.length)%items.length;draw()};
+  await waitFor(done=>{$('#next').onclick=()=>{i=(i+1)%items.length;draw()};$('#fin').onclick=done});
+  return .7;
+}
+let NEWS=null;
+async function gNews(lv){
+  if(!NEWS){try{NEWS=await fetch('news.json?t='+Date.now()).then(r=>r.json())}catch(e){NEWS=null}}
+  if(!NEWS||!NEWS.items||!NEWS.items.length){show('<h2>Gerade gibt es keine Nachrichten</h2><p class="lead">Schau später noch einmal vorbei.</p><button class="go" id="ok">Zurück</button>','');await waitFor(d=>{$('#ok').onclick=d});throw new Error('stop')}
+  const it=NEWS.items;stepTot=it.length*2;stepNo=0;
+  const need=it.map(n=>n.pic).filter(t=>t&&!IMG[t]);
+  if(need.length){try{await Promise.race([new Promise(r=>setTimeout(r,5000)),fetch('https://de.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=600&titles='+encodeURIComponent(need.join('|'))).then(r=>r.json()).then(j=>{const q=j.query||{},map={};need.forEach(t=>{map[t]=t});(q.normalized||[]).concat(q.redirects||[]).forEach(n=>{Object.keys(map).forEach(k=>{if(map[k]===n.from)map[k]=n.to})});const pg=q.pages||{};Object.keys(pg).forEach(id=>{const p=pg[id];if(p.thumbnail&&!/\.svg/i.test(p.thumbnail.source))need.forEach(t=>{if(map[t]===p.title)IMG[t]=p.thumbnail.source})})})])}catch(e){}}
+  show(`${sayBtn}<p class="small">Nachrichten · Stand ${esc(NEWS.stand||'')}</p><h1>Was gerade passiert</h1><p class="lead">Ich erzähle dir ${it.length} Nachrichten in Ruhe. Danach gibt es ein paar leichte Fragen dazu.</p><button class="go" id="ok">Los geht's</button>`,'Was gerade passiert. Ich erzähle dir '+it.length+' Nachrichten in Ruhe.');
+  await waitFor(d=>{$('#ok').onclick=d});
+  for(let k=0;k<it.length;k++){const n=it[k];stepNo++;
+    const pic=n.pic&&IMG[n.pic]?`<div class="pic sm">${img({src:IMG[n.pic]})}</div>`:'';
+    show(`${sayBtn}${pic}<p class="small">${esc(n.thema||'')}</p><h2>${esc(n.titel)}</h2><p class="lead">${esc(n.text)}</p><button class="go" id="ok">${k<it.length-1?'Nächste Nachricht':'Zu den Fragen'}</button>`,n.titel+'. '+n.text);
+    await waitFor(d=>{$('#ok').onclick=d});
+  }
+  let ok=0;
+  for(const n of it){stepNo++;if(await mc(n.frage,[n.antwort].concat(n.falsch.slice(0,lv<=2?2:3)),n.antwort,'<p class="small">Frage zu den Nachrichten</p>'))ok++}
+  return ok/it.length;
+}
+const ICON={news:'<svg viewBox="0 0 120 80"><rect x="22" y="12" width="76" height="56" rx="6" fill="#fff" stroke="#1f4e79" stroke-width="3"/><rect x="30" y="20" width="60" height="8" fill="#1f4e79"/><path d="M30 36h28M30 44h28M30 52h28M64 36h26M64 44h26M64 52h26" stroke="#4a5f72" stroke-width="3"/></svg>',prov:'<svg viewBox="0 0 120 80"><text x="60" y="62" text-anchor="middle" font-size="70" font-weight="700" fill="#1f4e79">„ “</text></svg>',clock:'',sudo:'<svg viewBox="0 0 120 80"><g fill="#1f4e79" font-size="22" font-weight="700" text-anchor="middle"><text x="45" y="34">1</text><text x="75" y="34">3</text><text x="45" y="64">4</text><text x="75" y="64">2</text></g><rect x="30" y="12" width="60" height="60" fill="none" stroke="#1f4e79" stroke-width="3"/><path d="M60 12v60M30 42h60" stroke="#1f4e79" stroke-width="2"/></svg>'};
+const GAMES=[
+ {id:'news',t:'Nachrichten',d:'Was gerade in der Welt passiert',img:0,run:gNews},
+ {id:'album',t:'Süße Tiere',d:'Einfach schöne Tierbilder anschauen',img:1,pic:'en:Kitten',run:gAlbum},
+ {id:'mem',t:'Paare finden',d:'Gleiche Tierbilder aufdecken',img:1,pic:'en:Puppy',run:gMemory},
+ {id:'what',t:'Was ist das?',d:'Bilder erkennen und benennen',img:1,pic:'Kulturapfel',run:gWhat},
+ {id:'puz',t:'Bilderpuzzle',d:'Ein Foto wieder zusammensetzen',img:1,pic:'Sonnenblume',run:gPuzzle},
+ {id:'place',t:'Wo steht das?',d:'Berühmte Orte erkennen',img:1,pic:'Brandenburger Tor',run:gPlaces},
+ {id:'miss',t:'Was fehlt?',d:'Welches Bild ist verschwunden?',img:1,pic:'Hausziege',run:gMissing},
+ {id:'scr',t:'Wortsalat',d:'Buchstaben richtig ordnen',img:1,pic:'Braunbrustigel',run:gScramble},
+ {id:'sort',t:'Sortieren',d:'Tier, Essen, Blume oder Ding?',img:1,pic:'Gartenerdbeere',run:gSort},
+ {id:'prov',t:'Sprichwörter',d:'Bekannte Sprüche ergänzen',img:0,run:gProverb},
+ {id:'clock',t:'Uhr lesen',d:'Wie spät ist es?',img:0,run:gClock},
+ {id:'sudo',t:'Mini-Sudoku',d:'Zahlen 1 bis 4 verteilen',img:0,run:gSudoku}];
+function gThumb(g){if(g.pic&&IMG[g.pic])return `<img src="${esc(IMG[g.pic])}" alt="">`;if(g.id==='clock')return `<div class="gi">${clockSvg(10,10)}</div>`;return `<div class="gi">${ICON[g.id]||''}</div>`}
+function room(){
+  view='room';try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  if(imgState!=='ok'&&imgState!=='loading')loadImgs().then(()=>{if(view==='room')room()});
+  app.innerHTML=`<main><div class="row2"><h1 style="margin:0">Rätselecke</h1><button class="ghost" id="back">Startseite</button></div><p class="lead" style="margin-top:12px">Hier gibt es Rätsel und Bilder zum Zeitvertreib, ganz ohne Eile.</p><div class="games">${GAMES.map((g,i)=>`<button class="gcard" data-i="${i}">${gThumb(g)}<b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join('')}</div>${imgState==='loading'?'<p class="small">Fotos werden geladen …</p>':imgState==='fail'?'<p class="small">Die Fotos konnten gerade nicht geladen werden. Spiele mit Fotos brauchen Internet. Die anderen Spiele gehen trotzdem.</p>':''}<p class="small" style="font-size:14px;margin-top:24px">Fotos: Wikipedia / Wikimedia Commons, freie Lizenzen.</p></main>`;
+  window.scrollTo(0,0);
+  $('#back').onclick=home;
+  $$('.gcard').forEach(b=>{b.onclick=()=>playGame(GAMES[+b.dataset.i])});
+}
+async function playGame(g){
+  view='game';stepNo=0;stepTot=0;
+  if(g.img&&imgState!=='ok'){
+    app.innerHTML='<main><h2>Fotos werden geladen …</h2><p class="lead">Einen kleinen Moment bitte.</p></main>';
+    await loadImgs();
+    if(imgState!=='ok'||pics().length<12){app.innerHTML='<main><h2>Die Fotos konnten nicht geladen werden</h2><p class="lead">Für dieses Spiel braucht das iPad Internet. Probiere gern ein Spiel ohne Fotos, zum Beispiel Sprichwörter oder Uhr lesen.</p><button class="go" id="r">Zum Spielzimmer</button></main>';$('#r').onclick=room;return}
+  }
+  let t0=Date.now();
+  try{
+    for(;;){
+      const lv=S.glv[g.id]||1;t0=Date.now();stepNo=0;stepTot=0;
+      const s=await g.run(lv),sec=Math.round((Date.now()-t0)/1000);
+      S.glv[g.id]=Math.max(1,Math.min(5,lv+(s>=.85?1:s<.5?-1:0)));
+      S.rounds.push({d:ymd(new Date()),g:g.id,s:Math.round(s*100)/100,l:lv,sec:sec});if(S.rounds.length>800)S.rounds=S.rounds.slice(-800);
+      addPlay(sec);S.flowers++;save();t0=Date.now();chime();
+      stepNo=stepTot;
+      show(`<div class="card center"><h1>Runde geschafft!</h1><p class="lead">Eine neue Blume wächst in deinem Garten. Jetzt sind es ${S.flowers}.</p><div class="garden">${garden(S.flowers)}</div></div><button class="go" id="again">Noch eine Runde</button><button class="go alt" id="rm">Anderes Spiel</button>`,'Runde geschafft! Eine neue Blume wächst in deinem Garten.');
+      const a=await waitFor(d=>{$('#again').onclick=()=>d(1);$('#rm').onclick=()=>d(0)});
+      if(!a)break;
+    }
+  }catch(e){if(!(e&&e.message==='stop'))console.error(e);addPlay(Math.round((Date.now()-t0)/1000));save()}
+  room();
+}
+
+/* ---------- Magazin ---------- */
+const TOP={tiere:'Tiere',natur:'Natur & Garten',kochen:'Aus der Küche',frueher:'Weißt du noch?',reisen:'Schöne Orte',advent:'Advent & Weihnachten',wissen:'Wissenswertes',news:'Nachrichten'};
+const ART=[
+['tiere','Eurasisches Eichhörnchen','Der Vorrat der Eichhörnchen','Im Herbst verstecken Eichhörnchen Nüsse und Samen als Vorrat für den Winter. Viele ihrer Verstecke finden sie nie wieder. So wachsen aus vergessenen Nüssen manchmal sogar neue Bäume.','Was verstecken Eichhörnchen im Herbst?','Nüsse und Samen',['Glänzende Steine','Bunte Blätter','Kleine Äste']],
+['tiere','Braunbrustigel','Der Igel schläft','Igel halten von etwa November bis März Winterschlaf. Dafür suchen sie sich einen geschützten Platz, gern unter einem Laubhaufen. Wer im Garten etwas Laub liegen lässt, hilft den Igeln.','Wo schlafen Igel gern im Winter?','Unter einem Laubhaufen',['Oben auf einem Baum','Im Teich','Auf dem Dach']],
+['tiere','Weißstorch','Die Reise der Störche','Viele Störche verbringen den Winter in Afrika. Im Frühling kommen sie zurück und ziehen oft wieder in dasselbe Nest wie im Jahr davor. Ein altes Storchennest kann sehr groß und schwer werden.','Wo verbringen viele Störche den Winter?','In Afrika',['In Skandinavien','In Australien','Auf Grönland']],
+['tiere','Koala','Ein Langschläfer aus Australien','Koalas leben in Australien und fressen fast nur Eukalyptusblätter. Weil diese Blätter wenig Kraft geben, schlafen Koalas bis zu 20 Stunden am Tag.','Was fressen Koalas fast nur?','Eukalyptusblätter',['Bananen','Fisch','Gras']],
+['tiere','en:Kitten','Kleine Kätzchen','Junge Kätzchen öffnen ihre Augen erst nach ungefähr einer Woche. Am Anfang haben alle Kätzchen blaue Augen. Die richtige Augenfarbe zeigt sich erst nach einigen Wochen.','Welche Augenfarbe haben junge Kätzchen am Anfang?','Blau',['Grün','Braun','Gelb']],
+['tiere','Kaiserpinguin','Ein fürsorglicher Pinguin-Papa','Kaiserpinguine leben in der Antarktis. Nach der Eiablage hält der Vater das Ei wochenlang auf seinen Füßen warm. Die Mutter sucht in dieser Zeit im Meer nach Futter.','Wer hält bei den Kaiserpinguinen das Ei warm?','Der Vater',['Die Mutter','Die Großeltern','Das ganze Rudel']],
+['tiere','Westliche Honigbiene','Die tanzenden Bienen','Bienen zeigen anderen Bienen mit einem Tanz, wo es Blüten gibt. Diesen sogenannten Schwänzeltanz hat der Forscher Karl von Frisch entdeckt. Dafür bekam er sogar den Nobelpreis.','Wie zeigen Bienen, wo es Blüten gibt?','Mit einem Tanz',['Mit lautem Summen','Mit bunten Farben','Mit kleinen Lichtern']],
+['tiere','Eurasischer Fischotter','Der Otter im kalten Wasser','Fischotter sind sehr gute Schwimmer und Taucher. Ihr Fell ist besonders dicht. Es hält sie auch im kalten Wasser warm und trocken.','Was hält Fischotter im Wasser warm?','Ihr dichtes Fell',['Ein warmer Bau unter Wasser','Die Sonne','Schnelles Schwimmen']],
+['natur','Sonnenblume','Die Blume, die der Sonne folgt','Junge Sonnenblumen drehen ihre Köpfe tagsüber mit der Sonne von Osten nach Westen. Wenn sie ausgewachsen sind, schauen ihre Blüten meist nach Osten. Aus den Kernen macht man unter anderem Öl.','Was macht man aus Sonnenblumenkernen?','Öl',['Mehl','Zucker','Saft']],
+['natur','Kleines Schneeglöckchen','Die ersten Blumen des Jahres','Schneeglöckchen gehören zu den ersten Blumen im Jahr. Sie blühen oft schon im Februar, manchmal sogar, wenn noch Schnee liegt.','Wann blühen Schneeglöckchen oft schon?','Im Februar',['Im Juli','Im Oktober','Im August']],
+['natur','Echter Lavendel','Der Duft des Lavendels','Lavendel duftet stark und wächst gern an sonnigen, trockenen Orten. In der Provence gibt es riesige lila Lavendelfelder. Viele legen kleine Lavendelsäckchen in den Kleiderschrank.','In welchem Land liegt die Provence?','Frankreich',['Italien','Spanien','Österreich']],
+['natur','Nordmanntanne','Der beliebteste Weihnachtsbaum','In Deutschland wird als Weihnachtsbaum besonders oft die Nordmanntanne gekauft. Sie ist beliebt, weil sie ihre Nadeln lange behält und nicht piekst.','Welcher Baum wird besonders oft als Weihnachtsbaum gekauft?','Die Nordmanntanne',['Die Eiche','Die Birke','Die Kastanie']],
+['kochen','Lebkuchen','Lebkuchen im Advent','Lebkuchen gehören zur Adventszeit. Besonders berühmt sind die Nürnberger Lebkuchen. Im Teig stecken Honig und Gewürze wie Zimt, Nelken und Ingwer.','Welche Stadt ist für ihre Lebkuchen berühmt?','Nürnberg',['Hamburg','Köln','Bremen']],
+['kochen','Laugenbrezel','Das Geheimnis der Brezel','Die Laugenbrezel bekommt ihre braune Farbe durch ein kurzes Bad in Lauge vor dem Backen. In Schwaben und Bayern isst man sie gern zum Frühstück.','Wodurch bekommt die Brezel ihre braune Farbe?','Durch ein Bad in Lauge',['Durch Schokolade','Durch Kaffee','Durch Zimt']],
+['kochen','Kartoffel','Die Kartoffel kommt von weit her','Die Kartoffel stammt ursprünglich aus Südamerika. Heute ist sie aus der deutschen Küche nicht wegzudenken: als Bratkartoffeln, Kartoffelsalat oder Püree.','Woher stammt die Kartoffel ursprünglich?','Aus Südamerika',['Aus China','Aus Afrika','Aus Irland']],
+['kochen','Spätzle','Schwäbische Spätzle','Spätzle sind eine schwäbische Spezialität aus Mehl, Eiern, Wasser und Salz. Mit Käse überbacken und mit Röstzwiebeln obendrauf werden daraus Käsespätzle.','Was kommt auf Käsespätzle obendrauf?','Röstzwiebeln',['Puderzucker','Tomatensoße','Petersilie und Fisch']],
+['frueher','Schallplatte','Musik von der Schallplatte','Früher hörte man Musik von Schallplatten. Eine Single drehte sich 45-mal in der Minute, eine Langspielplatte 33-mal. Heute sind Schallplatten wieder richtig beliebt.','Wie oft drehte sich eine Single in der Minute?','45-mal',['10-mal','100-mal','3-mal']],
+['frueher','Compact Cassette','Die gute alte Kassette','Mit der Kassette konnte man Musik selbst aufnehmen. Viele saßen vor dem Radio und drückten genau im richtigen Moment auf Aufnahme, um ihr Lieblingslied zu erwischen.','Was konnte man mit der Kassette selbst machen?','Musik aufnehmen',['Fotos machen','Telefonieren','Briefe schreiben']],
+['frueher','VW Käfer','Der Käfer läuft und läuft','Der VW Käfer war jahrzehntelang eines der beliebtesten Autos der Welt. Über 21 Millionen Stück wurden gebaut. Viele Familien sind damit in den Urlaub gefahren.','Wie hieß das beliebte Auto von VW?','Käfer',['Ente','Trabant','Isetta']],
+['frueher','Fernsehgerät','Samstagabend vor dem Fernseher','Ab 1981 lief im ZDF die Samstagabend-Show „Wetten, dass..?“. Ganze Familien saßen zusammen vor dem Fernseher. Thomas Gottschalk moderierte die Sendung viele Jahre lang.','Wer moderierte „Wetten, dass..?“ viele Jahre lang?','Thomas Gottschalk',['Hans Rosenthal','Rudi Carrell','Peter Frankenfeld']],
+['reisen','Bodensee','Am Bodensee','Der Bodensee liegt zwischen Deutschland, Österreich und der Schweiz. Auf der Insel Mainau blühen im Frühling tausende Blumen.','Wie heißt die Blumeninsel im Bodensee?','Mainau',['Sylt','Rügen','Helgoland']],
+['reisen','Schloss Neuschwanstein','Ein Märchenschloss','Schloss Neuschwanstein ließ König Ludwig II. von Bayern bauen. Heute ist es eines der bekanntesten Schlösser der Welt und wird jedes Jahr von sehr vielen Menschen besucht.','Welcher König ließ Neuschwanstein bauen?','Ludwig II.',['Friedrich der Große','Karl der Große','Wilhelm II.']],
+['reisen','Venedig','Eine Stadt auf dem Wasser','In Venedig gibt es statt Straßen viele Kanäle. Die Menschen sind mit Booten unterwegs, und die berühmten Gondeln gehören zum Stadtbild.','Womit ist man in Venedig oft unterwegs?','Mit Booten und Gondeln',['Mit der Straßenbahn','Mit Kutschen','Mit der Seilbahn']],
+['reisen','Zugspitze','Ganz oben in Deutschland','Die Zugspitze ist mit 2962 Metern der höchste Berg Deutschlands. Man kann mit einer Zahnradbahn oder einer Seilbahn bis fast ganz nach oben fahren.','Wie heißt der höchste Berg Deutschlands?','Zugspitze',['Brocken','Feldberg','Watzmann']],
+['reisen','Wiener Riesenrad','Das Riesenrad im Prater','Das Riesenrad im Wiener Prater dreht sich schon seit 1897. Es ist ein Wahrzeichen der Stadt. Von oben hat man einen wunderbaren Blick über Wien.','In welcher Stadt steht dieses berühmte Riesenrad?','Wien',['Berlin','Paris','Zürich']],
+['advent','Adventskranz','Der erste Adventskranz','Den Adventskranz hat der Hamburger Johann Hinrich Wichern bekannt gemacht. Sein erster Kranz um 1839 hatte sogar 24 Kerzen, eine für jeden Tag bis Weihnachten.','Wie viele Kerzen hatte der allererste Adventskranz?','24',['4','7','12']],
+['advent','Dresdner Striezelmarkt','Ein sehr alter Weihnachtsmarkt','Der Striezelmarkt in Dresden gilt als einer der ältesten Weihnachtsmärkte Deutschlands. Es gibt ihn schon seit 1434. Sein Name kommt vom Striezel, einem alten Wort für Stollen.','In welcher Stadt findet der Striezelmarkt statt?','Dresden',['München','Hamburg','Stuttgart']],
+['wissen','Kuckucksuhr','Die Kuckucksuhr','Kuckucksuhren kommen aus dem Schwarzwald. Zu jeder vollen Stunde springt ein kleiner Vogel heraus und ruft. Viele denken, sie kämen aus der Schweiz.','Woher kommen Kuckucksuhren?','Aus dem Schwarzwald',['Aus der Schweiz','Von der Nordsee','Aus dem Harz']],
+['wissen','Leuchtturm','Das Licht des Leuchtturms','Leuchttürme zeigen Schiffen nachts den Weg. Jeder Leuchtturm hat sein eigenes Blinkzeichen. So wissen die Seeleute genau, welchen Leuchtturm sie gerade sehen.','Warum hat jeder Leuchtturm ein eigenes Blinkzeichen?','Damit Seeleute ihn erkennen',['Weil es schöner aussieht','Um Strom zu sparen','Damit Vögel ihn finden']],
+['wissen','Strandkorb','Der Strandkorb','Der Strandkorb wurde 1882 in Rostock erfunden. Er schützt am Strand vor Wind und Sonne. An Nord- und Ostsee gehört er bis heute einfach dazu.','In welcher Stadt wurde der Strandkorb erfunden?','Rostock',['München','Köln','Frankfurt']]];
+const KITCHEN=[['Plätzchen backen',['Butter, Zucker und Eier verrühren','Mehl dazugeben und kneten','Teig kalt stellen','Teig ausrollen','Plätzchen ausstechen','Im Ofen backen']]].concat(PLANS.filter(p=>p[0]==='Tee kochen'||p[0]==='Kuchen backen'));
+const SOFTOK=['Genau!','Ja, so ist es.','Stimmt!','Ja, genau.'];
+let soft=false;
+const HEART='<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.8 3.7 4.2 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
+function topicW(t){const s=S.int[t]||{};const dwell=s.n?Math.min(3,(s.t/s.n)/25):1,like=Math.min(4,(s.like||0)*1.2),perf=s.q?(s.ok/s.q):.6;return .6+dwell+like+perf}
+function pickArt(ex){
+  const now=Date.now(),cand=ART.map((a,i)=>i).filter(i=>ex.indexOf(i)<0&&(!S.seen[i]||now-S.seen[i]>14*864e5));
+  const pool=cand.length?cand:ART.map((a,i)=>i).filter(i=>ex.indexOf(i)<0);
+  const w=pool.map(i=>topicW(ART[i][0])*(IMG[ART[i][1]]?1.3:1));let r=Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let k=0;k<pool.length;k++){r-=w[k];if(r<=0)return pool[k]}return pool[pool.length-1];
+}
+function noteTopic(t,f){const s=S.int[t]||(S.int[t]={n:0,t:0,like:0,q:0,ok:0});f(s)}
+async function mArticle(i,ask,R){
+  const a=ART[i],t0=Date.now();let liked=false;stepNo++;
+  const pic=IMG[a[1]]?`<div class="pic">${img({src:IMG[a[1]]})}</div>`:'';
+  show(`${sayBtn}${pic}<p class="small">${esc(TOP[a[0]])}</p><h1>${esc(a[2])}</h1><p class="lead">${esc(a[3])}</p><div class="row2"><button class="go alt half" id="like">${HEART} Schön</button><button class="go half" id="ok">Weiter</button></div>`,a[2]+'. '+a[3]);
+  $('#like').onclick=()=>{liked=!liked;$('#like').classList.toggle('liked',liked);if(liked)chime()};
+  await waitFor(d=>{$('#ok').onclick=d});
+  S.seen[i]=Date.now();
+  noteTopic(a[0],s=>{s.n++;s.t+=Math.min(120,Math.round((Date.now()-t0)/1000));if(liked)s.like++});
+  if(!ask)return;
+  const no=S.levels.lesen<=2?3:4,ok=await mc('Was meinst du: '+a[4],[a[5]].concat(a[6].slice(0,no-1)),a[5],'<p class="small">Kurz nachgefragt</p>');
+  noteTopic(a[0],s=>{s.q++;if(ok)s.ok++});
+  if(R)R.lesen.push(ok?1:0);
+}
+async function mOrient(L){
+  const now=new Date(),wd=WD[now.getDay()],h=now.getHours(),gr=h<11?'Guten Morgen':h<17?'Guten Tag':'Guten Abend';
+  show(`<div class="hero">${heroSvg()}<div class="hi"><h1>${gr}${S.name?', '+esc(S.name):''}!</h1></div></div><p class="lead">Schön, dass du da bist. Ich habe heute wieder ein paar schöne Geschichten und Bilder für dich.</p><button class="go" id="ok">Zeitung aufschlagen</button>`,gr+'. Schön, dass du da bist.');
+  await waitFor(d=>{$('#ok').onclick=d});
+  let ok=0,tot=1;const no=L<=2?3:4;stepNo++;
+  if(await mc('Sag mal, weißt du, welcher Tag heute ist?',[wd].concat(pickN(WD.filter(x=>x!==wd),no-1)),wd,''))ok++;
+  if(L>=3){tot++;const m=MO[now.getMonth()];if(await mc('Und welchen Monat haben wir gerade?',[m].concat(pickN(MO.filter(x=>x!==m),no-1)),m,''))ok++}
+  show(`<div class="card"><p class="small">Heute</p><h1>${esc(wd)}, ${now.getDate()}. ${esc(MO[now.getMonth()])} ${now.getFullYear()}</h1><p class="lead">Es ist ${esc(season(now.getMonth()))}.</p></div><button class="go" id="ok">Weiter</button>`,`Heute ist ${wd}, der ${now.getDate()}. ${MO[now.getMonth()]}.`);
+  await waitFor(d=>{$('#ok').onclick=d});
+  return ok/tot;
+}
+async function mPicQ(L,R){
+  const fav=Object.keys(S.int).length&&topicW('tiere')>3?['t']:null,all=pics(fav),n=L>=4?2:1;let ok=0;
+  for(let k=0;k<n;k++){stepNo++;const p=pick(all),no=L<=2?3:4,pool=all.filter(x=>x.name!==p.name&&(L>=5?x.cat===p.cat:true));
+    if(await mc(pick(['Wie heißt das hier noch mal?','Was ist das auf dem Bild?','Weißt du, wie man das nennt?']),[p.name].concat(pickN(pool,no-1).map(x=>x.name)),p.name,`<p class="small">Bild des Tages</p><div class="pic">${img(p)}</div>`))ok++}
+  return ok/n;
+}
+async function mKitchen(L){
+  const k=Math.min(6,2+L),it=pick(KITCHEN),title=it[0],steps=it[1];stepNo++;
+  const idx=shuffle([0,1,2,3,4,5]).slice(0,k).sort((a,b)=>a-b),seq=idx.map(i=>steps[i]),sh=shuffle(seq);let pos=0,err=0;
+  const draw=()=>`<ol class="placed">${seq.map((s,i)=>i<pos?`<li>${i+1}. ${esc(s)}</li>`:`<li class="slot">${i+1}. …</li>`).join('')}</ol>`;
+  show(`${sayBtn}<p class="small">${esc(TOP.kochen)}</p><h1>${esc(title)}</h1><p class="lead">Hilfst du mir? Ich weiß nicht mehr genau, in welcher Reihenfolge man das macht. Tipp einfach an, was zuerst kommt.</p><div id="pl">${draw()}</div><div class="opts">${sh.map((s,i)=>`<button class="opt" data-i="${i}">${esc(s)}</button>`).join('')}</div><p class="fb" id="fb"></p>`,title+'. Hilfst du mir? Was kommt zuerst?');
+  await waitFor(done=>$$('.opt').forEach(b=>{b.onclick=()=>{
+    const s=sh[+b.dataset.i];
+    if(s===seq[pos]){pos++;b.remove();$('#pl').innerHTML=draw();$('#fb').textContent=pos<k?'Ja, und dann?':'Danke, jetzt weiß ich es wieder!';if(pos===k){chime();setTimeout(done,1600)}}
+    else{err++;b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');$('#fb').textContent='Hm, ich glaube, das kommt etwas später.'}
+  }}));
+  return Math.max(0,1-err/k);
+}
+async function mMarket(L){
+  stepNo++;const k=L<=2?2:3,step=L<=1?100:L<=3?50:10,items=pickN([['Glühwein',[300,350,400]],['Bratwurst',[300,350,400]],['gebrannte Mandeln',[400,450,500]],['Lebkuchenherz',[500,600,700]],['Kerze',[250,300,450]],['Tasse Kakao',[250,300,350]]],k);
+  const pr=items.map(x=>{const c=pick(x[1]);return step===100?Math.round(c/100)*100:c}),sum=pr.reduce((a,b)=>a+b,0);
+  const opts=[sum];shuffle([step,-step,2*step,100,-100]).forEach(dd=>{if(sum+dd>0&&opts.indexOf(sum+dd)<0&&opts.length<(L<=2?3:4))opts.push(sum+dd)});
+  const ok=await mc('Was macht das zusammen?',opts.map(euro),euro(sum),`<p class="small">Auf dem Weihnachtsmarkt</p><p class="lead">Stell dir vor, du kaufst ${items.map((x,i)=>x[0]+' für '+euro(pr[i])).join(' und ')}.</p>`);
+  return ok?1:0;
+}
+async function mNews(R){
+  if(!NEWS){try{NEWS=await Promise.race([fetch('news.json?t='+Date.now()).then(r=>r.json()),new Promise((_,rj)=>setTimeout(rj,5000))])}catch(e){NEWS=null}}
+  if(!NEWS||!NEWS.items||!NEWS.items.length)return;
+  const seenN=S.seenNews||(S.seenNews={}),list=NEWS.items.filter(n=>!seenN[n.titel]),its=(list.length?list:NEWS.items).slice(0,2);
+  for(const n of its){stepNo++;const t0=Date.now();
+    show(`${sayBtn}<p class="small">Nachrichten · ${esc(NEWS.stand||'')}</p><h1>${esc(n.titel)}</h1><p class="lead">${esc(n.text)}</p><button class="go" id="ok">Weiter</button>`,n.titel+'. '+n.text);
+    await waitFor(d=>{$('#ok').onclick=d});seenN[n.titel]=1;
+    noteTopic('news',s=>{s.n++;s.t+=Math.min(120,Math.round((Date.now()-t0)/1000))});
+    const ok=await mc('Was meinst du: '+n.frage,[n.antwort].concat(n.falsch.slice(0,S.levels.lesen<=2?2:3)),n.antwort,'<p class="small">Kurz nachgefragt</p>');
+    noteTopic('news',s=>{s.q++;if(ok)s.ok++});R.lesen.push(ok?1:0);
+  }
+}
+async function mCute(){
+  const c=cutes();if(!c.length)return;const p=pick(c);stepNo++;
+  show(`<p class="small">Zum Schluss noch etwas Schönes</p><div class="pic big">${img(p)}</div><h1 class="center">${esc(p.name)}</h1><button class="go" id="ok">Weiter</button>`,'Zum Schluss noch etwas Schönes: '+p.name);
+  await waitFor(d=>{$('#ok').onclick=d});
+}
+async function mRecall(i,L){
+  const a=ART[i],no=L<=2?3:4;stepNo++;
+  const pre=L<=3?`<p class="small">Ein kleiner Rückblick</p><p class="lead">Erinnerst du dich an die Geschichte „${esc(a[2])}“ vom Anfang?</p>`:'<p class="small">Ein kleiner Rückblick</p><p class="lead">Erinnerst du dich an die erste Geschichte von heute?</p>';
+  return (await mc(a[4],[a[5]].concat(a[6].slice(0,no-1)),a[5],pre))?1:0;
+}
+async function edition(){
+  view='session';stepNo=0;stepTot=11;soft=true;attnSec=null;
+  const L=S.levels,R={lesen:[]},base=!S.sessions.length,t0=Date.now();
+  if(imgState!=='ok'){app.innerHTML='<main><h2>Einen Moment …</h2><p class="lead">Die Zeitung wird gerade gedruckt.</p></main>';await Promise.race([loadImgs(),new Promise(r=>setTimeout(r,8000))])}
+  let a1=-1;
+  try{
+    R.orient=await mOrient(L.orient);
+    a1=pickArt([]);await mArticle(a1,true,R);
+    if(imgState==='ok')R.words=await mPicQ(L.words);
+    const a2=pickArt([a1]);await mArticle(a2,true,R);
+    R.plan=await mKitchen(L.plan);
+    await mNews(R);
+    const a3=pickArt([a1,a2]);await mArticle(a3,false,R);
+    R.calc=await mMarket(L.calc);
+    await mCute();
+    R.mem=await mRecall(a1,L.mem);
+    soft=false;finish(fixR(R),base,t0,false);
+  }catch(e){soft=false;if(e&&e.message==='stop')finish(fixR(R),base,t0,true);else{console.error(e);home()}}
+}
+function fixR(R){const o={};Object.keys(R).forEach(k=>{if(k==='lesen'){if(R.lesen.length)o.lesen=R.lesen.reduce((a,b)=>a+b,0)/R.lesen.length}else if(typeof R[k]==='number')o[k]=R[k]});return o}
+async function readMore(){
+  view='read';soft=true;stepNo=0;stepTot=0;const t0=Date.now();let cnt=0;const recent=[];
+  if(imgState!=='ok'){app.innerHTML='<main><h2>Einen Moment …</h2></main>';await Promise.race([loadImgs(),new Promise(r=>setTimeout(r,8000))])}
+  try{
+    for(;;){
+      cnt++;
+      if(cnt%4===0&&cutes().length){await mCute()}
+      else{const i=pickArt(recent);recent.push(i);if(recent.length>8)recent.shift();await mArticle(i,cnt%2===1,null)}
+      if(cnt%5===0){S.flowers++;}
+      save();
+    }
+  }catch(e){if(!(e&&e.message==='stop'))console.error(e)}
+  soft=false;addPlay(Math.round((Date.now()-t0)/1000));save();home();
 }
 
 /* ---------- Angehörige ---------- */
@@ -443,18 +894,22 @@ function parent(){
   const cal=[...Array(28)].map((_,i)=>{const d=new Date(now);d.setDate(now.getDate()-27+i);return d});
   const att=ss.filter(s=>s.as!=null).slice(-14);
   app.innerHTML=`<main class="par"><div class="row" style="justify-content:space-between"><h1 style="margin:0">Für Angehörige</h1><button class="ghost" id="back">Zurück</button></div>
-  <p>${ss.length?`${ss.length} ${ss.length===1?'Einheit':'Einheiten'} seit ${new Date(ss[0].t).toLocaleDateString('de-DE')}, zuletzt am ${new Date(last.t).toLocaleDateString('de-DE')} (${last.min} Min.).`:'Noch keine Einheit gemacht. Die erste Einheit dient als Standortbestimmung und stellt die Startniveaus ein.'}</p>
+  <p>${ss.length?`${ss.length} ${ss.length===1?'Einheit':'Einheiten'} seit ${new Date(ss[0].t).toLocaleDateString('de-DE')}, zuletzt am ${new Date(last.t).toLocaleDateString('de-DE')} (${last.min} Min.).`:'Noch keine Zeitung gelesen. Die erste Ausgabe dient unauffällig als Standortbestimmung und stellt die Startstufen ein.'}</p>
   <div class="note">Kein medizinischer Test. Die Werte zeigen nur, auf welchem Niveau die App gerade übt (1 bis 8) und wie sicher die letzten Antworten waren. Einzelne Tage schwanken, aussagekräftig ist der Verlauf über Wochen.</div>
-  <h2>Bereiche</h2>
+  <h2>Gedächtnis-Bereiche (aus der Tageszeitung)</h2>
   ${Object.keys(DOM).map(k=>{const lv=S.levels[k],b=S.start?S.start[k]:null,a=avg(k,recent),hist=ss.filter(s=>s.r[k]).slice(-14);
     return `<div class="dom"><div><b>${DOM[k]}</b>${b!=null?`<div class="small" style="font-size:14px">Start ${b}, jetzt ${lv}</div>`:''}</div><div class="lvw"><div class="lv" aria-label="Niveau ${lv} von 8">${[1,2,3,4,5,6,7,8].map(n=>`<i class="${n<=lv?'on':''} ${n===b?'base':''}"></i>`).join('')}</div><div class="spark" title="Sicherheit der letzten Einheiten">${hist.map(s=>`<i style="height:${Math.max(6,Math.round(s.r[k].s*100))}%"></i>`).join('')}</div></div><div class="num2">${a==null?'–':a+' %'}<div class="small" style="font-size:13px">letzte 5</div></div></div>`}).join('')}
   <p class="small" style="font-size:14px">Balken oben: aktuelles Niveau, gelb unterstrichen das Startniveau. Säulen: Anteil richtiger Antworten je Einheit.</p>
   ${att.length?`<h2>Zahlen suchen: Dauer</h2><p>Zuletzt ${att[att.length-1].as} Sekunden, Mittel der letzten ${att.length}: ${Math.round(att.reduce((a,s)=>a+s.as,0)/att.length)} Sekunden (die Zahlenmenge steigt mit dem Niveau).</p>`:''}
+  <h2>Interessen (lernt die App mit)</h2><p class="small" style="font-size:15px">Berechnet aus Lesedauer, „Schön“-Tipps und sicheren Antworten. Beliebte Themen erscheinen öfter.</p>${Object.keys(TOP).map(t=>({t:t,w:topicW(t),s:S.int[t]})).sort((x,y)=>y.w-x.w).map(o=>`<div class="dom"><div><b>${esc(TOP[o.t])}</b><div class="small" style="font-size:14px">${o.s?o.s.n+' gelesen, '+(o.s.like||0)+'× „Schön“':'noch nicht gelesen'}</div></div><div class="lvw"><div class="lv">${[1,2,3,4,5,6,7,8].map(n=>`<i class="${n<=Math.round(o.w)?'on':''}"></i>`).join('')}</div></div><div class="num2">${o.s&&o.s.n?Math.round(o.s.t/o.s.n)+' s':'–'}<div class="small" style="font-size:13px">Ø Lesezeit</div></div></div>`).join('')}
+  <h2>Nutzungszeit (Minuten, letzte 7 Tage)</h2><div class="play">${[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const m=Math.round((S.play[ymd(d)]||0)/60);return `<div><span>${m}</span><i style="height:${Math.min(100,m)}%"></i>${WD[d.getDay()].slice(0,2)}</div>`}).join('')}</div>
+  <h2>Rätselecke</h2>${GAMES.map(g=>{const rr=S.rounds.filter(r=>r.g===g.id),l5=rr.slice(-5),av=l5.length?Math.round(100*l5.reduce((a,r)=>a+r.s,0)/l5.length):null;return `<div class="dom"><div><b>${esc(g.t)}</b><div class="small" style="font-size:14px">${rr.length} Runden</div></div><div class="lvw"><div class="lv" aria-label="Stufe">${[1,2,3,4,5].map(n=>`<i class="${n<=(S.glv[g.id]||1)?'on':''}"></i>`).join('')}</div></div><div class="num2">${av==null?'–':av+' %'}</div></div>`}).join('')}
   <h2>Letzte 4 Wochen</h2><div class="days">${cal.map(d=>`<span class="${days.has(ymd(d))?'on':''}">${d.getDate()}</span>`).join('')}</div>
   <h2>Einstellungen</h2>
   <div class="row"><label for="nm" style="min-height:0">Anrede auf der Startseite</label></div>
   <div class="row"><input type="text" id="nm" value="${esc(S.name)}" placeholder="z. B. Mama oder Gabi"><button class="ghost" id="nmS">Speichern</button></div>
   <label><input type="checkbox" id="bOn" ${S.breath?'checked':''}> Atemübung zu Beginn jeder Einheit</label>
+  <label><input type="checkbox" id="sOn" ${S.sound?'checked':''}> Ton bei richtigen Antworten</label>
   <label><input type="checkbox" id="vOn" ${S.voice?'checked':''}> Alles automatisch vorlesen</label>
   <p class="small" style="font-size:15px">${esc(syncNote)}.</p>
   <h2>Daten</h2>
@@ -464,6 +919,7 @@ function parent(){
   $('#nmS').onclick=()=>{S.name=$('#nm').value.trim().slice(0,30);save();$('#msg').textContent='Gespeichert.'};
   $('#bOn').onchange=e=>{S.breath=e.target.checked;save()};
   $('#vOn').onchange=e=>{S.voice=e.target.checked;save()};
+  $('#sOn').onchange=e=>{S.sound=e.target.checked;save()};
   $('#cp').onclick=async()=>{const t=JSON.stringify(S,null,1);try{await navigator.clipboard.writeText(t);$('#msg').textContent='Kopiert.'}catch(e){const x=$('#tx');x.hidden=false;x.value=t;x.select();$('#msg').textContent='Bitte den Text oben markieren und kopieren.'}};
   $('#rs').onclick=()=>{const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="card"><h2>Wirklich alles zurücksetzen?</h2><p>Verlauf und Niveaus werden gelöscht. Die nächste Einheit ist wieder eine Standortbestimmung.</p><button class="go" id="y">Ja, zurücksetzen</button><button class="go alt" id="n">Abbrechen</button></div>';document.body.appendChild(m);$('#n').onclick=()=>m.remove();$('#y').onclick=()=>{const keep={name:S.name,breath:S.breath,voice:S.voice};S=Object.assign(defaults(),keep);save();m.remove();parent()}};
 }

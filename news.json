@@ -1,0 +1,56 @@
+{
+  "stand": "9. Dezember 2026",
+  "items": [
+    {
+      "thema": "Weltraum",
+      "titel": "Ein neues Weltraumteleskop schickt seine ersten Bilder",
+      "text": "Die amerikanische Raumfahrtbehörde NASA hat am 7. Dezember die ersten Bilder ihres neuen Weltraumteleskops gezeigt. Es heißt Roman-Teleskop und ist im August ins All gestartet. Auf den Bildern sieht man Sterne, Nebel und ferne Galaxien. Das Teleskop soll in den nächsten Jahren viele neue Entdeckungen machen.",
+      "pic": "Milchstraße",
+      "frage": "Was hat die NASA gezeigt?",
+      "antwort": "Die ersten Bilder eines neuen Weltraumteleskops",
+      "falsch": ["Eine neue Rakete zum Mond", "Einen neuen Planeten neben der Erde", "Ein Raumschiff für Urlauber"]
+    },
+    {
+      "thema": "Musik",
+      "titel": "Der Komponist Ralph Siegel ist gestorben",
+      "text": "Der bekannte Schlager-Komponist Ralph Siegel ist am 4. Dezember in München gestorben. Er wurde 81 Jahre alt. Er hat viele bekannte Lieder geschrieben. Am berühmtesten ist „Ein bisschen Frieden“. Mit diesem Lied hat die Sängerin Nicole 1982 den Grand Prix gewonnen.",
+      "frage": "Welches berühmte Lied hat Ralph Siegel geschrieben?",
+      "antwort": "Ein bisschen Frieden",
+      "falsch": ["Atemlos durch die Nacht", "Griechischer Wein", "Marmor, Stein und Eisen bricht"]
+    },
+    {
+      "thema": "Politik",
+      "titel": "Sachsen-Anhalt hat einen neuen Ministerpräsidenten",
+      "text": "Im Bundesland Sachsen-Anhalt hat der Landtag Ulrich Siegmund zum Ministerpräsidenten gewählt. Er gehört zur Partei AfD. Zum ersten Mal führt damit ein Politiker der AfD die Regierung eines Bundeslandes. Darüber wird in ganz Deutschland viel gesprochen.",
+      "frage": "In welchem Bundesland wurde ein neuer Ministerpräsident gewählt?",
+      "antwort": "Sachsen-Anhalt",
+      "falsch": ["Bayern", "Baden-Württemberg", "Nordrhein-Westfalen"]
+    },
+    {
+      "thema": "Politik",
+      "titel": "Im Bundestag geht es um Organspenden",
+      "text": "Am 9. Dezember beantwortet Bundeskanzler Friedrich Merz im Bundestag Fragen der Abgeordneten. Außerdem stimmt der Bundestag an diesem Tag über neue Regeln für Organspenden ab. Es geht um die Frage, ob jeder Mensch automatisch Spender ist, wenn er nicht ausdrücklich widerspricht.",
+      "pic": "Reichstagsgebäude",
+      "frage": "Worüber stimmt der Bundestag ab?",
+      "antwort": "Über neue Regeln für Organspenden",
+      "falsch": ["Über einen neuen Feiertag", "Über die Uhrzeit im Winter", "Über neue Briefmarken"]
+    },
+    {
+      "thema": "Wetter",
+      "titel": "Schnee im Süden Europas",
+      "text": "Eine Kältewelle hat Teile von Griechenland und der Türkei erreicht. Dort hat es geschneit, obwohl es da im Winter oft milder ist. Auch auf dem Balkan ist es zurzeit sehr kalt.",
+      "pic": "Schnee",
+      "frage": "Wo hat es überraschend geschneit?",
+      "antwort": "In Griechenland und der Türkei",
+      "falsch": ["In Spanien und Portugal", "In Ägypten", "Auf Mallorca"]
+    },
+    {
+      "thema": "Europa",
+      "titel": "Die EU verhandelt über Regeln für Autos",
+      "text": "Die Länder der Europäischen Union wollen sich auf neue Regeln für Autos einigen. Es geht darum, wie lange noch neue Autos mit Benzin- oder Dieselmotor verkauft werden dürfen. Viele nennen das Thema „Verbrenner-Aus“.",
+      "frage": "Worum geht es bei den Verhandlungen der EU?",
+      "antwort": "Um Regeln für Autos mit Benzin- oder Dieselmotor",
+      "falsch": ["Um neue Euro-Münzen", "Um Regeln für Fahrräder", "Um den Preis von Brot"]
+    }
+  ]
+}
