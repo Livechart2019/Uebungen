@@ -1,1 +1,67 @@
-[]
+[
+ [
+  "advent",
+  "Nussknacker",
+  "Der Nussknacker aus dem Erzgebirge",
+  "Nussknacker aus Holz gehören für viele zur Weihnachtszeit. Den ersten gedrechselten Nussknacker aus dem Erzgebirge baute Wilhelm Füchtner vor über 150 Jahren. Oft sieht der Nussknacker aus wie ein König oder ein Soldat. Die Nuss knackt er mit seinem großen Mund.",
+  "Woher kommt der bekannte Nussknacker aus Holz?",
+  "Aus dem Erzgebirge",
+  [
+   "Von der Nordsee",
+   "Aus Italien",
+   "Aus Amerika"
+  ]
+ ],
+ [
+  "tiere",
+  "Rotkehlchen",
+  "Das Rotkehlchen singt auch im Winter",
+  "Das Rotkehlchen ist ein kleiner Vogel mit oranger Brust. Viele Rotkehlchen bleiben auch im Winter bei uns. Sie singen sogar im Herbst und im Winter. Anders als bei vielen anderen Vögeln singen auch die Weibchen.",
+  "Wann singen Rotkehlchen?",
+  "Auch im Herbst und im Winter",
+  [
+   "Nur im Sommer",
+   "Gar nicht",
+   "Nur an Ostern"
+  ]
+ ],
+ [
+  "natur",
+  "Weißbeerige Mistel",
+  "Die Mistel in der Baumkrone",
+  "Misteln wachsen nicht im Boden, sondern auf Bäumen. Sie holen sich Wasser vom Baum. Ihre Beeren sind weiß und für Menschen giftig. Vögel wie die Misteldrossel tragen die klebrigen Samen von Baum zu Baum.",
+  "Wo wachsen Misteln?",
+  "Auf Bäumen",
+  [
+   "Im Wasser",
+   "In der Wüste",
+   "Unter der Erde"
+  ]
+ ],
+ [
+  "kochen",
+  "Bratapfel",
+  "Ein Bratapfel aus dem Ofen",
+  "Für Bratäpfel nimmt man gern Äpfel der Sorte Boskop. Man schneidet das Kerngehäuse heraus. In das Loch kommen zum Beispiel Nüsse, Rosinen und Marzipan. Bei 200 Grad backt der Apfel etwa 25 bis 30 Minuten im Ofen.",
+  "Welche Apfelsorte nimmt man gern für Bratäpfel?",
+  "Boskop",
+  [
+   "Banane",
+   "Zitrone",
+   "Kiwi"
+  ]
+ ],
+ [
+  "frueher",
+  "Zauberwürfel",
+  "Der Zauberwürfel",
+  "Den Zauberwürfel hat Ernő Rubik 1974 in Ungarn erfunden. Ab 1980 gab es ihn auf der ganzen Welt zu kaufen. Er hat sechs Seiten mit je neun bunten Feldern. Viele haben in den 80er-Jahren stundenlang daran gedreht.",
+  "Wie viele Seiten hat der Zauberwürfel?",
+  "Sechs",
+  [
+   "Drei",
+   "Zehn",
+   "Zwölf"
+  ]
+ ]
+]

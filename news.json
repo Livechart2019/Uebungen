@@ -1,56 +1,82 @@
 {
-  "stand": "9. Dezember 2026",
+  "stand": "14. Dezember 2026",
   "items": [
     {
-      "thema": "Weltraum",
-      "titel": "Ein neues Weltraumteleskop schickt seine ersten Bilder",
-      "text": "Die amerikanische Raumfahrtbehörde NASA hat am 7. Dezember die ersten Bilder ihres neuen Weltraumteleskops gezeigt. Es heißt Roman-Teleskop und ist im August ins All gestartet. Auf den Bildern sieht man Sterne, Nebel und ferne Galaxien. Das Teleskop soll in den nächsten Jahren viele neue Entdeckungen machen.",
-      "pic": "Milchstraße",
-      "frage": "Was hat die NASA gezeigt?",
-      "antwort": "Die ersten Bilder eines neuen Weltraumteleskops",
-      "falsch": ["Eine neue Rakete zum Mond", "Einen neuen Planeten neben der Erde", "Ein Raumschiff für Urlauber"]
-    },
-    {
-      "thema": "Musik",
-      "titel": "Der Komponist Ralph Siegel ist gestorben",
-      "text": "Der bekannte Schlager-Komponist Ralph Siegel ist am 4. Dezember in München gestorben. Er wurde 81 Jahre alt. Er hat viele bekannte Lieder geschrieben. Am berühmtesten ist „Ein bisschen Frieden“. Mit diesem Lied hat die Sängerin Nicole 1982 den Grand Prix gewonnen.",
-      "frage": "Welches berühmte Lied hat Ralph Siegel geschrieben?",
-      "antwort": "Ein bisschen Frieden",
-      "falsch": ["Atemlos durch die Nacht", "Griechischer Wein", "Marmor, Stein und Eisen bricht"]
-    },
-    {
       "thema": "Politik",
-      "titel": "Sachsen-Anhalt hat einen neuen Ministerpräsidenten",
-      "text": "Im Bundesland Sachsen-Anhalt hat der Landtag Ulrich Siegmund zum Ministerpräsidenten gewählt. Er gehört zur Partei AfD. Zum ersten Mal führt damit ein Politiker der AfD die Regierung eines Bundeslandes. Darüber wird in ganz Deutschland viel gesprochen.",
-      "frage": "In welchem Bundesland wurde ein neuer Ministerpräsident gewählt?",
-      "antwort": "Sachsen-Anhalt",
-      "falsch": ["Bayern", "Baden-Württemberg", "Nordrhein-Westfalen"]
-    },
-    {
-      "thema": "Politik",
-      "titel": "Im Bundestag geht es um Organspenden",
-      "text": "Am 9. Dezember beantwortet Bundeskanzler Friedrich Merz im Bundestag Fragen der Abgeordneten. Außerdem stimmt der Bundestag an diesem Tag über neue Regeln für Organspenden ab. Es geht um die Frage, ob jeder Mensch automatisch Spender ist, wenn er nicht ausdrücklich widerspricht.",
+      "titel": "Neue Regel für die Organspende",
+      "text": "Der Bundestag hat am 9. Dezember über die Organspende abgestimmt. Künftig gilt jeder Erwachsene als möglicher Spender, wenn er nicht widerspricht. Wer das nicht möchte, kann es zum Beispiel im Organspende-Register eintragen. Die neue Regel soll ab dem Jahr 2030 gelten.",
       "pic": "Reichstagsgebäude",
-      "frage": "Worüber stimmt der Bundestag ab?",
-      "antwort": "Über neue Regeln für Organspenden",
-      "falsch": ["Über einen neuen Feiertag", "Über die Uhrzeit im Winter", "Über neue Briefmarken"]
+      "frage": "Ab wann soll die neue Regel gelten?",
+      "antwort": "Ab dem Jahr 2030",
+      "falsch": [
+        "Ab morgen",
+        "Ab dem Jahr 2027",
+        "Ab dem Jahr 2040"
+      ]
+    },
+    {
+      "thema": "Politik",
+      "titel": "Der Bundestag beschließt eine Pflegereform",
+      "text": "Der Bundestag hat am 11. Dezember eine Reform der Pflege beschlossen. Über das Gesetz wurde lange gestritten. Die Reform soll die Pflege in den nächsten Jahren sichern. Zum Beispiel sollen Menschen ohne Kinder einen etwas höheren Beitrag zahlen.",
+      "frage": "Wer soll nach der Reform einen etwas höheren Beitrag zahlen?",
+      "antwort": "Menschen ohne Kinder",
+      "falsch": [
+        "Alle Kinder",
+        "Nur Rentner",
+        "Nur Ärzte"
+      ]
+    },
+    {
+      "thema": "Wissen",
+      "titel": "Nobelpreise in Stockholm überreicht",
+      "text": "Am 10. Dezember wurden in Stockholm die Nobelpreise überreicht. Der schwedische König gab den Forschern ihre Medaillen. Unter den Preisträgern sind auch zwei Deutsche: Peter Hegemann und Georg Nagel. Sie bekommen den Preis für Medizin, weil sie ein besonderes Eiweiß in einer kleinen Grünalge entdeckt haben.",
+      "pic": "Stockholm",
+      "frage": "In welcher Stadt wurden die Nobelpreise überreicht?",
+      "antwort": "In Stockholm",
+      "falsch": [
+        "In Berlin",
+        "In Paris",
+        "In Rom"
+      ]
     },
     {
       "thema": "Wetter",
-      "titel": "Schnee im Süden Europas",
-      "text": "Eine Kältewelle hat Teile von Griechenland und der Türkei erreicht. Dort hat es geschneit, obwohl es da im Winter oft milder ist. Auch auf dem Balkan ist es zurzeit sehr kalt.",
-      "pic": "Schnee",
-      "frage": "Wo hat es überraschend geschneit?",
-      "antwort": "In Griechenland und der Türkei",
-      "falsch": ["In Spanien und Portugal", "In Ägypten", "Auf Mallorca"]
+      "titel": "Mildes Wetter vor Weihnachten",
+      "text": "In dieser Woche wird es in Deutschland wieder milder. Der Deutsche Wetterdienst erwartet am Freitag bis zu 13 Grad. Es regnet aber öfter. Schnee gibt es vor allem in den Bergen.",
+      "pic": "Regen",
+      "frage": "Wie warm kann es am Freitag werden?",
+      "antwort": "Bis zu 13 Grad",
+      "falsch": [
+        "Bis zu 30 Grad",
+        "Minus 20 Grad",
+        "Genau 0 Grad"
+      ]
     },
     {
-      "thema": "Europa",
-      "titel": "Die EU verhandelt über Regeln für Autos",
-      "text": "Die Länder der Europäischen Union wollen sich auf neue Regeln für Autos einigen. Es geht darum, wie lange noch neue Autos mit Benzin- oder Dieselmotor verkauft werden dürfen. Viele nennen das Thema „Verbrenner-Aus“.",
-      "frage": "Worum geht es bei den Verhandlungen der EU?",
-      "antwort": "Um Regeln für Autos mit Benzin- oder Dieselmotor",
-      "falsch": ["Um neue Euro-Münzen", "Um Regeln für Fahrräder", "Um den Preis von Brot"]
+      "thema": "Sport",
+      "titel": "Rodel-Sieg in Südkorea",
+      "text": "Der deutsche Rodler Max Langenhan hat am Wochenende ein Weltcup-Rennen gewonnen. Das Rennen war in Pyeongchang in Südkorea. Es war sein erster Sieg in diesem Winter. Felix Loch aus Deutschland wurde Dritter.",
+      "pic": "Rennrodeln",
+      "frage": "In welchem Land war das Rodel-Rennen?",
+      "antwort": "In Südkorea",
+      "falsch": [
+        "In Spanien",
+        "In Ägypten",
+        "In Brasilien"
+      ]
+    },
+    {
+      "thema": "Kultur",
+      "titel": "Viele Gäste in Deutschland",
+      "text": "Deutschland ist bei Urlaubern sehr beliebt. Von Januar bis Oktober gab es in Hotels und Pensionen 435,6 Millionen Übernachtungen. So viele waren es in diesem Zeitraum noch nie. Das hat das Statistische Bundesamt am 11. Dezember mitgeteilt.",
+      "pic": "Brandenburger Tor",
+      "frage": "Was gab es so viele wie noch nie?",
+      "antwort": "Übernachtungen in Hotels und Pensionen",
+      "falsch": [
+        "Schneetage",
+        "Neue Autobahnen",
+        "Weihnachtsmärkte"
+      ]
     }
   ]
 }
